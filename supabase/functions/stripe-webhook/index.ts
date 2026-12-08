@@ -1,9 +1,10 @@
-// Kuvalo – přijímá události ze Stripe a aktualizuje objednávky a členství.
+// PLENNY – přijímá události ze Stripe a aktualizuje objednávky a členství.
 // Tajné hodnoty: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET (whsec_…).
 // Ve Stripe nastav endpoint na https://<projekt>.supabase.co/functions/v1/stripe-webhook s událostmi:
 // checkout.session.completed, checkout.session.expired, invoice.paid, invoice.payment_failed, customer.subscription.deleted
 import Stripe from "npm:stripe@16.12.0";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import { deliverEbooks } from "../_shared/ebooks.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", { httpClient: Stripe.createFetchHttpClient() });
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -27,6 +28,15 @@ Deno.serve(async (req) => {
         const s = event.data.object as Stripe.Checkout.Session;
         const orderId = s.metadata?.order_id || s.client_reference_id;
         if (orderId) await db.from("orders").update({ status: "paid", paid_at: new Date().toISOString(), amount: s.amount_total ?? undefined }).eq("id", orderId);
+        if (orderId) {
+          // e-booky: licence + e-mail s odkazy a fakturou (Stripe ji vystaví díky invoice_creation)
+          let invoiceUrl: string | null = null;
+          if (typeof s.invoice === "string") {
+            const inv = await stripe.invoices.retrieve(s.invoice);
+            invoiceUrl = inv.hosted_invoice_url ?? inv.invoice_pdf ?? null;
+          }
+          await deliverEbooks(db, orderId, invoiceUrl);
+        }
         const memberId = s.metadata?.member_id;
         if (memberId) {
           let paidUntil: string | null = null;

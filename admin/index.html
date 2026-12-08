@@ -123,6 +123,8 @@
     if (!nav) { open(); return; }
     OLD_MODEL_TABS.forEach(t => nav.querySelector('a[data-tab="' + t + '"]')?.remove());
     document.querySelector("#app .scen")?.remove();
+    // Průvodce = celý obsah pro všechny; Manuál TEP a Manuál ŠPUNT jsou jeho placené produkty v Klubu
+    const pl = nav.querySelector('a[data-tab="pruvodce"]'); if (pl) pl.textContent = "Průvodce · Manuál TEP a ŠPUNT";
     link = document.createElement("a"); link.href = "#kalkulacka"; link.dataset.tab = "kalkulacka"; link.textContent = "Business kalkulačka";
     nav.prepend(link);
     link.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); open(); });

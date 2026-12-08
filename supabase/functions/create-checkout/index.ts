@@ -19,11 +19,40 @@ const PRODUCTS: Record<string, Product> = {
   "konzultace-1": { mode: "payment", amount: 149000, name: "Konzultace 1:1 (50 min)" },
   "konzultace-3": { mode: "payment", amount: 359000, name: "Balíček 3 konzultací 1:1 (50 min)" },
 };
+// E-booky (ceny a cesty k souborům jsou v tabulce ebooks). Košík: body.items = ["kniha-1", "kniha-2"],
+// body.consent_digital = true (zaškrtávátko "Chci e-book hned po zaplacení" v pokladně – bez něj objednávku nezaložíme).
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", { httpClient: Stripe.createFetchHttpClient() });
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const SITE = (Deno.env.get("SITE_URL") ?? "https://pruskaadam-hub.github.io/pivo-a-pleny").replace(/\/$/, "");
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+async function ebookCheckout(body: { items: unknown[]; email?: string; consent_digital?: boolean }) {
+  const slugs = [...new Set(body.items.map(String))];
+  const mail = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (!EMAIL.test(mail)) return json({ error: "missing_email" }, 400);
+  if (body.consent_digital !== true) return json({ error: "missing_digital_consent" }, 400);
+  const { data: books } = await db.from("ebooks").select("slug,title,price,price_member").in("slug", slugs).eq("active", true);
+  if (!books || books.length !== slugs.length) return json({ error: "unknown_product" }, 400);
+  const { data: m } = await db.from("members").select("status,tier").eq("email", mail).maybeSingle();
+  const member = m?.status === "active" && m?.tier !== "partak";
+  const lines = books.map((b) => ({ name: b.title, amount: member && b.price_member ? b.price_member : b.price }));
+  const amount = lines.reduce((a, l) => a + l.amount, 0);
+  const { data: order, error } = await db.from("orders").insert({
+    email: mail, product: slugs.join(","), items: slugs, amount, consent_digital_at: new Date().toISOString(),
+  }).select("id").single();
+  if (error) throw error;
+  const session = await stripe.checkout.sessions.create({
+    mode: "payment", locale: "cs", customer_email: mail, client_reference_id: order.id,
+    metadata: { order_id: order.id, product: slugs.join(",") },
+    invoice_creation: { enabled: true },
+    line_items: lines.map((l) => ({ quantity: 1, price_data: { currency: "czk", unit_amount: l.amount, product_data: { name: `E-book: ${l.name}` } } })),
+    success_url: `${SITE}/?platba=ok#zona`,
+    cancel_url: `${SITE}/#pokladna`,
+  });
+  await db.from("orders").update({ stripe_session_id: session.id }).eq("id", order.id);
+  return json({ url: session.url });
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -34,6 +63,9 @@ Deno.serve(async (req) => {
     const { member_id, email } = body;
     let product: string = body.product;
     let p: Product | undefined;
+    if (Array.isArray(body.items) && body.items.length) {
+      return await ebookCheckout(body);
+    }
     if (body.plan) {
       // členský plán z administrace (tabulka plans)
       const interval = body.interval === "mesicne" ? "month" : "year";

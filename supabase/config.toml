@@ -4,3 +4,7 @@ verify_jwt = false
 
 [functions.stripe-webhook]
 verify_jwt = false
+
+# Odkaz ke stažení e-booku chodí z e-mailu bez přihlášení (chrání ho tajný token).
+[functions.ebook-download]
+verify_jwt = false

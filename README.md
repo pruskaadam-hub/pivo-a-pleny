@@ -65,4 +65,17 @@ Projekt `pivo-a-pleny` (EU). Web volá jen veřejné databázové funkce s klí�
 | Platby | Edge Functions `create-checkout` a `stripe-webhook` → `orders`, stav v `members` |
 | Administrace | `admin/` – přihlášení přes Supabase Auth, aplikace se odemkne klíčem z `admin_secrets` |
 
+### E-booky (doručení po zaplacení)
+
+Migrace `20261208000000_ebooks.sql`, funkce `ebook-download` a `_shared/ebooks.ts`.
+
+1. Po zaplacení (`stripe-webhook`) se založí licence (e-mail + e-book) a odejde e-mail s odkazy na PDF a EPUB a s fakturou ze Stripe.
+2. Odkaz `functions/v1/ebook-download?t=<token>&f=pdf|epub` platí napořád. Při prvním stažení vyrobí kopii s vodoznakem
+   (e-mail kupujícího a číslo objednávky – dole na každé stránce PDF, na konci kapitol EPUB a v metadatech) a uloží ji do bucketu `ebooks-wm`.
+3. Knihovna v Můj PLENNY Klub volá `my_library()` – licence se párují podle e-mailu účtu, takže nákup bez účtu se objeví sám po přihlášení.
+4. V pokladně je povinné zaškrtávátko „Chci e-book hned po zaplacení“ (souhlas s okamžitým dodáním a ztrátou práva na odstoupení do 14 dnů); `create-checkout` bez něj objednávku nezaloží a čas souhlasu ukládá do `orders.consent_digital_at`.
+
+Nastavení: nahrát originály do privátního bucketu `ebooks` (cesty podle tabulky `ebooks`), v Secrets doplnit `RESEND_API_KEY`, `MAIL_FROM` a `SITE_URL`,
+nasadit `supabase functions deploy ebook-download stripe-webhook create-checkout`. Doladit s účetní: DPH u e-knih a náležitosti faktury (případně napojit Fakturoid místo faktury ze Stripe).
+
 Platby se na webu zapnou přepínačem `payments: true` v `assets/js/config.js`, až budou v Supabase (Edge Functions → Secrets) nastavené `STRIPE_SECRET_KEY` a `STRIPE_WEBHOOK_SECRET`.
