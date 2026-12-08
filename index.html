@@ -513,6 +513,8 @@ body.editing .hl.fx{background-size:100% 100%;color:var(--ink)}
 body.editing .bigq.fx{filter:none;opacity:1;transform:none}
 body.editing .ftr-claim.fx .w{opacity:1}
 @media(prefers-reduced-motion:reduce){.hl.fx{background-size:100% 100%;color:var(--ink)}.bigq.fx{filter:none;opacity:1;transform:none}.ftr-claim.fx .w{opacity:1}.stampx{opacity:.9;transform:translate(-50%,-50%) rotate(-12deg)}}
+
+.calc-teaser{display:flex;flex-direction:column;gap:2px;margin-top:20px;max-width:520px;padding:14px 18px;border:2px solid rgba(255,255,255,.35);border-radius:16px;text-decoration:none;color:#fff;transition:border-color .18s}.calc-teaser:hover{border-color:var(--gold)}.calc-teaser b{color:var(--gold)}.calc-teaser span{font-size:15px;color:#B6BECA}.fot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}.fot-list{background:var(--surf);border-radius:20px;padding:24px}.pa-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;align-items:center}.pa-photo,.team-photo{aspect-ratio:4/5;border-radius:20px;display:grid;place-items:center;width:100%}.team-photo{aspect-ratio:16/10;margin-bottom:10px}.pa-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}.pa-item{display:flex;flex-direction:column;gap:4px;padding:16px;border:2px solid var(--ink);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink);transition:transform .18s,box-shadow .18s}.pa-item:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}.pa-item span{font-size:14px;color:var(--muted)}.pa-item em{font-style:normal;font-weight:700;font-size:14px}.team-strip{padding:40px 0;border-top:2px solid var(--line)}.cal{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;width:100%}.cal-i{display:flex;gap:14px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:14px}.cal-i>span:nth-child(2){flex:1;display:flex;flex-direction:column}.cal-i small{color:var(--muted);font-size:13px}.cal-d{width:56px;flex:none;text-align:center;background:var(--gold);border-radius:10px;padding:6px 0;display:flex;flex-direction:column}.cal-d small{color:var(--ink)!important}@media(max-width:860px){.fot-grid,.pa-grid{grid-template-columns:1fr}.pa-photo{aspect-ratio:16/10}}
 </style></head><body data-state="host">
 <div id="app"></div>
 <template id="tpl">
@@ -520,7 +522,7 @@ body.editing .ftr-claim.fx .w{opacity:1}
 <header><div class="wrap hdr" id="hdr">
  <a href="#uvod" class="mark" style="text-decoration:none;color:#fff" aria-label="PLENNY – domů"><span class="wm">Plenny</span></a>
  <button class="burger" type="button" aria-label="Otevřít menu" aria-expanded="false">☰</button>
- <nav aria-label="Hlavní menu"><a href="#pruvodce">Průvodce</a><a href="#cage">Honest Cage</a><a href="#klub">Členství v klubu</a><a href="#obchod">E-shop</a><a href="#workshop">Workshop</a></nav>
+ <nav aria-label="Hlavní menu"><a href="#pruvodce">Průvodce</a><a href="#cage">Honest Cage</a><a href="#klub">Klub PLENNY</a><a href="#obchod">E-shop</a><a href="#workshop">Workshop</a><a href="#onas">O nás</a></nav>
  <button type="button" class="cartbtn" id="cartbtn" aria-label="Košík" data-noedit=""><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg><span class="cart-n" id="cart-n" hidden="">0</span></button>
  <a href="#registrace" class="acc s-host">Přihlásit</a><a href="#zona" class="acc s-in">Můj PLENNY</a>
  <a href="#dotaznik" class="btn s-host">Zjisti svůj tátovský styl</a><a href="#klub" class="btn s-free">Do Klubu</a><a href="#workshop" class="btn s-member">Rezervuj si místo</a>
@@ -547,6 +549,7 @@ body.editing .ftr-claim.fx .w{opacity:1}
    <h1>Těhotenství a porod <span class="hl">pro pány.</span></h1>
    <p class="muted hero-lead">Pánský klub pro ty kdo nechtějí u porodu jen postávat. Praktické návody, fakta místo hospodských mouder a místo, kde můžeš říct, cokoliv co tě tíží.</p>
    <div class="row s-host" style="margin-top:32px"><a href="#dotaznik" class="btn">Zjisti svůj tátovský styl</a><a href="#pruvodce" class="btn2">Otevřít průvodce</a></div>
+   <a href="#kalkulacka" class="calc-teaser s-host"><b>Kolik stojí první rok?</b><span>PLENNY Kalkulačka spočítá výbavu, provoz i výpadek příjmu. Zdarma, za 2 minuty →</span></a>
    <div class="card s-in" style="margin-top:28px;color:var(--ink);max-width:560px"><span class="tag g">Tento týden · <span class="wk">31</span>. týden</span><h3>Ahoj, Adame. Do porodu zbývá zhruba <span class="wk-left">9</span> týdnů.</h3><p class="muted">Tip týdne: [tip pro aktuální týden – 1 věta]</p><div class="row"><a href="#zona" class="btn">Otevřít Můj PLENNY</a></div></div>
   </div>
   <div class="hero-art" data-noedit="">
@@ -587,6 +590,10 @@ body.editing .ftr-claim.fx .w{opacity:1}
    <a href="#cage" class="slip ct-slip" style="--r:1.6deg"><span class="slip-meta">Po porodu · dítě do 1 roku</span><blockquote>„[Druhý krátký příběh ze zdi, 1–2 věty]“</blockquote></a>
   </div>
  </div></div>
+<div class="sec fot-sec"><div class="wrap fot-grid">
+  <div><span class="tag g">Jen pro členy Klubu</span><h2 style="margin-top:12px">Fotříci. <span class="hl">Nejsi v tom sám.</span></h2><p class="lead">Online setkání tátů ve stejné fázi. Ptáš se Elišky, porodní asistentky, a Adama na cokoli. Hlavně ale slyšíš, jak to mají ostatní chlapi. Nejvýš 15 tátů, aby se dostalo na každého, a kdo chce, jde pak se skupinou na pivo.</p><div class="row"><a href="#klub" class="btn">Co dalšího je v Klubu</a></div></div>
+  <ul class="checklist fot-list"><li class="ok">Online, z gauče, večer</li><li class="ok">Nejvýš 15 tátů na setkání</li><li class="ok">Otázky na porodní asistentku bez trapného ticha</li><li class="ok">690 Kč za setkání, jen pro členy Klubu</li></ul>
+ </div></div>
  <div class="sec bigq-sec"><div class="wrap"><blockquote class="bigq">„Mám tendenci dělat tu typickou mužskou věc – schovávám to, dokud to už nejde.“</blockquote></div></div>
  <div class="sec surf plans-sec"><div class="wrap">
   <div class="sec-head"><h2>Za cenu <span class="hl">jedné večeře</span> měsíčně.</h2><p class="lead">Klub PLENNY: kapitola na každý týden podle tvého tátovského stylu a taháky hned po vstupu. Čím dřív vstoupíš, tím víc kapitol dostaneš.</p></div>
@@ -600,7 +607,7 @@ body.editing .ftr-claim.fx .w{opacity:1}
    <div class="plan plan-hot dark"><svg class="st" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="14"></rect></svg>
     <span class="plan-badge">Doporučujeme</span>
     <h3>Klub PLENNY</h3><p class="plan-for">Pro tátu, který se chce připravit pořádně.</p>
-    <p class="plan-price"><b>390 Kč</b> / měsíc</p><p class="plan-sub">Zakládající cena 290 Kč napořád pro prvních 100 členů<br>Zrušíš kdykoli jedním klikem</p>
+    <p class="plan-price"><b>390 Kč</b> / měsíc</p><p class="plan-sub">Zrušíš kdykoli jedním klikem<br>Do 14 dnů vrátíme peníze bez otázek</p>
     <p class="plan-plus">Vše zdarma, navíc:</p><ul class="checklist"><li class="ok">Celý Rozbor tátovského stylu</li><li class="ok">Manuál TEP – 40 týdnů: kapitola na každý týden podle tvého stylu</li><li class="ok">Po porodu plynule Manuál ŠPUNT – 1. rok</li><li class="ok">Taháky: nejdůležitější témata hned po vstupu</li><li class="ok">Honest Cage: můžeš i psát</li><li class="ok">Fotříci: online Q&amp;A setkání za 690 Kč, jen pro členy</li><li class="ok">Knihy Táta od nuly za 349 Kč místo 490 Kč</li><li class="ok">Předporodní workshop za 4 990 Kč místo 7 990 Kč*</li></ul>
     <a href="#klub" class="btn">Chci do Klubu</a>
    </div>
@@ -612,6 +619,16 @@ body.editing .ftr-claim.fx .w{opacity:1}
    </div>
   </div>
   <p class="plans-note">* Členská cena workshopu platí po 3 zaplacených měsících v Klubu.</p>
+ </div></div>
+<div class="sec surf pa-sec"><div class="wrap pa-grid">
+  <div class="pa-who"><div class="ph pa-photo">[Fotka Elišky]</div><p class="muted" style="margin:10px 0 0;font-size:14px">Eliška Řezáčová, porodní asistentka</p></div>
+  <div><h2>Porodní asistentka <span class="hl">pro tebe i pro ni.</span></h2><p class="lead">Jak na to? Osobně, online nebo u vás doma. Doprava po Brně a okolí zdarma, členové Klubu za členské ceny.</p>
+   <div class="pa-list"><a href="#obchod" class="pa-item" data-shopf="pa"><b>Individuální konzultace: táta</b><span>Hodina jen pro tebe, online</span><em>1 290 Kč · s Klubem 890 Kč</em></a><a href="#obchod" class="pa-item" data-shopf="pa"><b>Příprava k porodu ve dvou</b><span>Dvě setkání po dvou hodinách</span><em>7 990 Kč · s Klubem 6 990 Kč</em></a><a href="#obchod" class="pa-item" data-shopf="pa"><b>Návštěva doma po porodu</b><span>Dvě hodiny u vás doma</span><em>3 490 Kč · s Klubem 2 990 Kč</em></a></div>
+   <div class="row" style="margin-top:20px"><a href="#obchod" class="btn" data-shopf="pa">Všechny služby</a></div></div>
+ </div></div>
+<div class="sec team-strip"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+  <div><h2 style="margin:0">Kdo za tím stojí.</h2><p class="muted" style="margin:6px 0 0">Táta a porodní asistentka. Sourozenci, kteří chtěli, aby chlapi u porodu nebyli jen do počtu.</p></div>
+  <a href="#onas" class="btn2">O nás</a>
  </div></div>
  <div class="sec nl-sec" id="nl"><div class="wrap">
   <div class="nl-card">
@@ -1157,6 +1174,7 @@ body.editing .ftr-claim.fx .w{opacity:1}
   </div>
   <div id="result" hidden="">
    <div class="card pop" style="margin-top:36px;max-width:760px"><span class="tag g">Tvůj tátovský styl</span><h2 id="r-name" data-noedit="">Strážce</h2><p id="r-desc" data-noedit=""></p><div class="row"><button class="btn2 copy" type="button">Sdílet výsledek</button></div></div>
+   <div class="card pop s-notmember" style="margin-top:24px;max-width:760px;background:var(--gold)"><h3>Tvůj manuál pro tvůj styl a tvůj týden je připravený.</h3><p style="margin:0">Odemkni ho v Klubu PLENNY za 390 Kč měsíčně. Kapitola na každý týden, podaná tak, jak ti sedí.</p><div class="row"><a href="#pokladna" class="btn" data-buy="klub" style="background:var(--ink);color:var(--gold)">Odemknout manuál</a></div></div>
    <div class="lock" style="margin-top:24px;max-width:760px"><div class="blur"><h3>Celý rozbor tvého stylu</h3><p>Silné stránky: [2–3 věty]</p><p>Slabá místa: [2–3 věty]</p><h4>Plán na 4 týdny</h4><p>Týden 1: [úkol]</p></div>
     <div class="ov"><div class="card"><span class="ico">🔒</span><h3 class="s-host">Ulož si výsledek</h3><h3 class="s-free">Odemkni celý rozbor a plán</h3><h3 class="s-member">Rozbor máš v Můj PLENNY</h3><p class="muted s-host">Účet je zdarma. Uvidíš náhled rozboru a tipy podle týdne.</p><a href="#registrace" class="btn s-host">Uložit výsledek</a><p class="muted s-free">Celý Rozbor tátovského stylu a manuál na tvůj týden máš v Klubu PLENNY za 390 Kč měsíčně.</p><div class="row s-free" style="justify-content:center"><a href="#pokladna" class="btn" data-buy="klub">Odemknout v Klubu</a><a href="#klub" class="btn2">Co je v Klubu</a></div><a href="#zona" class="btn s-member">Otevřít rozbor</a></div></div></div>
   </div>
@@ -1178,18 +1196,18 @@ body.editing .ftr-claim.fx .w{opacity:1}
       <label class="fld" data-dm="date">Termín porodu<input type="date" id="reg-due"></label>
       <label class="fld" data-dm="week" hidden="">V kolikátém jste týdnu těhotenství (odhad)<input type="number" id="reg-wk" min="1" max="42" value="8" inputmode="numeric"></label>
      </div>
-   <label class="opt"><input type="checkbox" checked=""><span><b>Posílejte mi týdenní newsletter</b><small class="muted">3 tipy podle fáze jednou týdně, odhlásíš jedním klikem.</small></span></label>
+   <label class="opt"><input type="checkbox" checked=""><span><b>Posílejte mi 3 rady na neděli</b><small class="muted">Krátký e-mail podle vašeho týdne, odhlásíš jedním klikem.</small></span></label>
    <fieldset class="regm"><legend>Chceš rovnou do Klubu?</legend>
     <p class="muted regm-hint">V Klubu PLENNY máš manuál na každý týden, taháky a celý Rozbor tátovského stylu.</p>
     <label class="opt"><input type="radio" name="regm" value="free" checked=""><span><b>Zatím jen účet zdarma</b><small class="muted">Do Klubu můžeš kdykoli později</small></span></label>
-    <label class="opt"><input type="radio" name="regm" value="klub-m"><span><b>Klub PLENNY · 390 Kč / měsíc</b><small class="muted">Prvních 100 členů 290 Kč napořád · zrušíš kdykoli jedním klikem</small></span></label>
+    <label class="opt"><input type="radio" name="regm" value="klub-m"><span><b>Klub PLENNY · 390 Kč / měsíc</b><small class="muted">Zrušíš kdykoli jedním klikem · do 14 dnů vrátíme peníze bez otázek</small></span></label>
     <p class="cart-save" id="reg-save" data-noedit="" hidden=""></p>
    </fieldset>
    <label class="fld">Přiveď kámoše: e-mail kamaráda, který tě doporučil<input type="email" id="reg-ref" placeholder="kamarad@email.cz (nepovinné)"><small class="muted">Když je u nás registrovaný, máš první měsíc Klubu zdarma.</small></label>
    <button class="btn" type="submit" id="reg-go">Uložit a pokračovat</button>
    <p class="muted" style="margin:0;font-size:14px">Už máš účet? <a href="#zona" data-go="free">Přihlásit se</a></p>
   </form>
-  <ul class="checklist" style="margin-top:24px"><li class="ok">Uložený tátovský styl a náhled rozboru</li><li class="ok">Týdenní newsletter: 3 tipy podle fáze</li><li>Celý rozbor, plán a taháky – v Klubu</li></ul>
+  <ul class="checklist" style="margin-top:24px"><li class="ok">Uložený tátovský styl a náhled rozboru</li><li class="ok">3 rady na neděli podle vašeho týdne</li><li>Celý rozbor, plán a taháky – v Klubu</li></ul>
  </div></div>
 </section>
 
@@ -1204,6 +1222,10 @@ body.editing .ftr-claim.fx .w{opacity:1}
    <div class="card pop"><span class="tag g">Setkání</span><h3>O 3 000 Kč levněji</h3><p class="muted">Předporodní workshop za 4 990 Kč místo 7 990 Kč po 3 měsících v Klubu. A Fotříci, online Q&amp;A setkání jen pro členy.</p></div>
   </div>
  </div></div>
+ <div class="sec fot-sec"><div class="wrap fot-grid">
+  <div><span class="tag g">Jen pro členy</span><h2 style="margin-top:12px">Fotříci: online Q&amp;A setkání.</h2><p class="lead">Živé online setkání pro členy Klubu. Ne přednáška, ale otázky na Elišku a Adama a hlavně sdílení s dalšími tatínky ve stejné fázi. Kdo chce, může se se skupinou potkat i naživo, třeba na pivo.</p></div>
+  <ul class="checklist fot-list"><li class="ok">Nejvýš 15 tátů na setkání</li><li class="ok">Od 20. týdne těhotenství</li><li class="ok">690 Kč za setkání</li><li class="ok">Termíny najdeš v kalendáři v Můj PLENNY</li></ul>
+ </div></div>
  <div class="sec surf"><div class="wrap">
   <h2>Podívej se dovnitř.</h2>
   <div class="grid g2" style="margin-top:24px">
@@ -1212,7 +1234,7 @@ body.editing .ftr-claim.fx .w{opacity:1}
   </div>
  </div></div>
  <div class="sec plans-sec" id="plany"><div class="wrap">
-  <div class="sec-head"><h2>Jeden Klub. <span class="hl">Celá cesta.</span></h2><p class="lead">Klub PLENNY tě provede těhotenstvím s Manuálem TEP a po porodu prvním rokem s Manuálem ŠPUNT. Platíš měsíčně a zrušíš kdykoli. Prvních 100 členů má zakládající cenu 290 Kč napořád.</p></div>
+  <div class="sec-head"><h2>Jeden Klub. <span class="hl">Celá cesta.</span></h2><p class="lead">Klub PLENNY tě provede těhotenstvím s Manuálem TEP a po porodu prvním rokem s Manuálem ŠPUNT. Platíš měsíčně a zrušíš kdykoli. Do 14 dnů od vstupu ti vrátíme peníze bez otázek.</p></div>
   <div class="plans plans-2">
    <div class="plan">
     <h3>Zdarma</h3><p class="plan-for">Pro každého, kdo se registruje.</p>
@@ -1223,7 +1245,7 @@ body.editing .ftr-claim.fx .w{opacity:1}
    <div class="plan plan-hot dark"><svg class="st" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="14"></rect></svg>
     <span class="plan-badge">Doporučujeme</span>
     <h3>Klub PLENNY</h3><p class="plan-for">Pro tátu, který se chce připravit pořádně.</p>
-    <p class="plan-price"><b>390 Kč</b> / měsíc</p><p class="plan-sub">Zakládající cena 290 Kč napořád pro prvních 100 členů<br>Zrušíš kdykoli jedním klikem</p>
+    <p class="plan-price"><b>390 Kč</b> / měsíc</p><p class="plan-sub">Zrušíš kdykoli jedním klikem<br>Do 14 dnů vrátíme peníze bez otázek</p>
     <p class="plan-plus">Vše zdarma, navíc:</p><ul class="checklist"><li class="ok">Celý Rozbor tátovského stylu</li><li class="ok">Manuál TEP – 40 týdnů: kapitola na každý týden podle tvého stylu</li><li class="ok">Po porodu plynule Manuál ŠPUNT – 1. rok</li><li class="ok">Taháky: nejdůležitější témata hned po vstupu</li><li class="ok">Honest Cage: můžeš i psát</li><li class="ok">Fotříci: online Q&amp;A setkání za 690 Kč, jen pro členy</li><li class="ok">Knihy Táta od nuly za 349 Kč místo 490 Kč</li><li class="ok">Předporodní workshop za 4 990 Kč místo 7 990 Kč*</li></ul>
     <a href="#pokladna" class="btn s-notmember" data-buy="klub">Chci do Klubu</a><span class="plan-have s-member">Už jsi členem ✓</span>
    </div>
@@ -1236,7 +1258,7 @@ body.editing .ftr-claim.fx .w{opacity:1}
   <div style="max-width:760px;margin-top:20px">
    <details><summary>Co je Manuál TEP a Manuál ŠPUNT?</summary><p>Dva průvodci v jednom Klubu. Manuál TEP – 40 týdnů tě vede od snažení do porodu, Manuál ŠPUNT – 1. rok od příchodu domů do prvních narozenin. Každý týden jedna kapitola: stejná témata pro všechny, ale podaná podle tvého tátovského stylu. Před porodem přejdeš do Manuálu ŠPUNT jedním kliknutím.</p></details>
    <details><summary>Proč se obsah neotevře celý najednou?</summary><p>Protože hodnota Klubu je správná věc ve správný týden. Kapitoly přicházejí od týdne, kdy vstoupíš. Starší kapitoly neuvidíš, proto platí: čím dřív, tím víc. Všechny taháky ale dostaneš hned první den.</p></details>
-   <details><summary>Kolik to stojí a můžu zrušit?</summary><p>390 Kč měsíčně, prvních 100 členů má zakládající cenu 290 Kč napořád. Zrušíš kdykoli jedním klikem. Manuál TEP končí sám porodem, Manuál ŠPUNT v jednom roce dítěte. Do 14 dnů od vstupu ti vrátíme peníze bez otázek.</p></details>
+   <details><summary>Kolik to stojí a můžu zrušit?</summary><p>390 Kč měsíčně. Zrušíš kdykoli jedním klikem. Manuál TEP končí sám porodem, Manuál ŠPUNT v jednom roce dítěte. Do 14 dnů od vstupu ti vrátíme peníze bez otázek.</p></details>
    <details><summary>Co je Přiveď kámoše?</summary><p>Když tě k nám poslal kamarád, napiš při registraci jeho e-mail. Pokud je u nás registrovaný, máš první měsíc Klubu zdarma.</p></details>
    <details><summary>Jak často budou chodit e-maily?</summary><p>Jednou týdně kapitola a v neděli 3 rady podle týdne. Pozvánky jen na akce, které sis zaškrtl.</p></details>
    <details><summary>Co s mými údaji uděláte?</summary><p>Použijeme je jen k vedení členství a přizpůsobení obsahu. Nikomu je neprodáme a na požádání je smažeme.</p></details>
@@ -1339,6 +1361,28 @@ body.editing .ftr-claim.fx .w{opacity:1}
  </div></div>
 </section>
 
+<!-- ============ O NÁS ============ -->
+<section class="page" data-page="onas" hidden="">
+ <div class="dark sec"><div class="wrap"><h1>O nás. <span class="hl">Táta a porodní asistentka.</span></h1><p class="muted" style="max-width:680px;font-size:20px">PLENNY děláme dva. Adam, který si cestou k otcovství prošel tím, co teď čeká tebe. A jeho sestra Eliška, porodní asistentka, která u porodu vidí tátu každý den, i ty, kteří neví, co mají dělat s rukama.</p></div></div>
+ <div class="sec"><div class="wrap">
+  <h2>Proč PLENNY vzniklo.</h2>
+  <p class="lead" style="max-width:760px">Na internetu je spousta rad pro mámy a skoro nic pro chlapy. A když už něco, tak buď vtipy o pivu, nebo text, který se tváří, že táta je jen řidič do porodnice. My víme, že to chlapi prožívají taky: strach o ni i o dítě, tlak zajistit rodinu, nejistotu, jestli to zvládnou. Chceme, aby věděli, co je čeká, co můžou udělat a že v tom nejsou sami.</p>
+  <div class="grid g2 team" style="margin-top:32px">
+   <div class="card pop"><div class="ph team-photo">[Fotka Adama]</div><span class="tag g">Táta</span><h3>Adam Pruska</h3><p class="muted">Táta, který chtěl u porodu i po něm vědět, co dělá. Vystudoval doktorát, sedm let žil a pracoval ve Švýcarsku a vrátil se domů. V PLENNY píše z pohledu chlapa, stará se o Klub a o to, aby rady byly praktické a bez okecávání.</p></div>
+   <div class="card pop"><div class="ph team-photo">[Fotka Elišky]</div><span class="tag g">Porodní asistentka</span><h3>Eliška Řezáčová</h3><p class="muted">Porodní asistentka a Adamova sestra. Hlídá, aby všechno v PLENNY bylo odborně správně. Vede konzultace, přípravu k porodu, návštěvy doma po porodu i doprovod k porodu. Působí v Brně a okolí.</p><div class="row"><a href="#obchod" class="btn2" data-shopf="pa">Služby porodní asistentky</a></div></div>
+  </div>
+ </div></div>
+ <div class="sec surf"><div class="wrap">
+  <h2>Na čem nám záleží.</h2>
+  <div class="grid g3" style="margin-top:24px">
+   <div class="card soft"><h3>Fakta místo mouder</h3><p class="muted">Co píšeme, má oporu ve výzkumu nebo v praxi porodní asistentky. Hospodská moudra rovnou vyvracíme.</p></div>
+   <div class="card soft"><h3>Pánsky, ne proti ženám</h3><p class="muted">Řešíme chlapy a jejich prožitky. Ne proto, že by byli důležitější, ale protože o nich nikdo nemluví.</p></div>
+   <div class="card soft"><h3>Bezpečnost zdarma</h3><p class="muted">Kdy volat lékaře nebo 155, je vždycky zdarma. Za to se neplatí.</p></div>
+  </div>
+ </div></div>
+ <div class="next"><div class="wrap"><div><h3>Napiš nám.</h3><p class="cta-note">[ahoj@plenny.cz]</p></div><a href="#dotaznik" class="btn">Zjisti svůj tátovský styl</a></div></div>
+</section>
+
 <!-- ============ POKLADNA (brána 2) ============ -->
 <section class="page" data-page="pokladna" hidden="">
  <div class="sec surf"><div class="wrap">
@@ -1349,6 +1393,7 @@ body.editing .ftr-claim.fx .w{opacity:1}
     <div id="co-lines" class="cart-lines" data-noedit=""></div>
     <div id="co-up" class="cart-up" data-noedit="" hidden=""></div>
     <label class="fld s-host">E-mail (účet se vytvoří sám)<input type="email" placeholder="ty@email.cz"></label>
+    <div id="co-gift" hidden=""><h4 style="margin:8px 0 0">Dárek</h4><p class="muted" style="margin:0;font-size:14px">Obdarovaný dostane e-mail s dárkovým listem k vytištění v den, který vybereš. Dárek platí 12 měsíců a dá se předat dál.</p><label class="fld">Komu poslat (e-mail obdarovaného)<input type="email" placeholder="tata@email.cz"></label><label class="fld">Kdy dárek doručit<input type="date"></label><label class="fld">Termín porodu (pokud ho znáš)<input type="date"></label></div>
     <div class="ph" style="min-height:64px">Platba kartou · Stripe (napojit po založení s.r.o.)</div>
     <button class="btn" type="submit" id="pay">Zaplatit</button>
    </form>
@@ -1362,7 +1407,7 @@ body.editing .ftr-claim.fx .w{opacity:1}
  <div class="sec surf" style="min-height:80vh"><div class="wrap">
   <div class="s-host card pop" style="max-width:560px"><h2>Přihlas se</h2><p class="muted">Účet vzniká jen přes test nebo při nákupu.</p><div class="row"><a href="#dotaznik" class="btn">Udělat test</a><a href="#zona" class="btn2" data-go="free">Mám účet – přihlásit</a></div></div>
   <div class="s-in zone">
-   <nav class="side" aria-label="Můj PLENNY"><a href="#zona" class="zj" data-to="z-ja">Přehled</a><a href="#zona" class="zj" data-to="z-tyden">Tento týden</a><a href="#zona" class="zj" data-to="z-typ">Můj tátovský styl</a><a href="#zona" class="zj" data-to="z-plan">Můj plán</a><a href="#zona" class="zj" data-to="z-ws">Moje workshopy</a><a href="#zona" class="zj" data-to="z-ucet">Účet</a><a href="#zona" class="zt" data-zt="osobni" style="border-top:2px solid var(--line);border-radius:0;margin-top:8px;padding-top:16px">Osobní info</a></nav>
+   <nav class="side" aria-label="Můj PLENNY"><a href="#zona" class="zj" data-to="z-ja">Přehled</a><a href="#zona" class="zj" data-to="z-tyden">Tento týden</a><a href="#zona" class="zj" data-to="z-typ">Můj tátovský styl</a><a href="#zona" class="zj" data-to="z-plan">Můj plán</a><a href="#zona" class="zj" data-to="z-kal">Kalendář</a><a href="#zona" class="zj" data-to="z-ws">Moje workshopy</a><a href="#zona" class="zj" data-to="z-ucet">Účet</a><a href="#zona" class="zt" data-zt="osobni" style="border-top:2px solid var(--line);border-radius:0;margin-top:8px;padding-top:16px">Osobní info</a></nav>
    <div>
    <div class="grid zpanel" data-zt="prehled" style="gap:24px">
     <div class="card" id="z-ja"><h3>O mně a rodině</h3>
@@ -1386,11 +1431,18 @@ body.editing .ftr-claim.fx .w{opacity:1}
      <div class="s-member"><p class="muted if-noquiz">Plán se přizpůsobí, až zjistíš svůj tátovský styl.</p><h4>Plán na 4 týdny · týden 1</h4><ul class="checklist"><li class="ok">[Úkol 1 podle stylu]</li><li>[Úkol 2 podle stylu]</li></ul><h4 style="margin-top:12px">Taháky k tisku</h4><ul><li>[Tahák 1 – např. taška do porodnice]</li><li>[Tahák 2 – např. plán nočních směn]</li><li>[Tahák 3 – např. první týdny doma]</li></ul></div>
      <div class="lock s-free"><div class="blur"><h4>Plán na 4 týdny</h4><p>[Týden 1 … Týden 4]</p><h4>Taháky</h4><p>[Tahák 1, Tahák 2, Tahák 3]</p></div><div class="ov"><div class="card"><span class="ico">🔒</span><h3>Plán na 4 týdny a taháky v Klubu</h3><a href="#klub" class="btn">Odemknout v Klubu</a></div></div></div>
     </div>
+    <div class="card" id="z-kal"><h3>Kalendář</h3><p class="muted" style="margin:0">Setkání Fotříci, workshopy a další termíny. Plníme je v administraci.</p>
+     <ul class="cal" id="cal-list" data-noedit=""><li class="cal-i" data-type="fotrici"><span class="cal-d"><b>[den]</b><small>[měsíc]</small></span><span><b>Fotříci: online Q&amp;A</b><small>[čas] · online · jen pro členy</small></span><a href="#zona" class="btn2">Rezervovat</a></li><li class="cal-i" data-type="workshop"><span class="cal-d"><b>[den]</b><small>[měsíc]</small></span><span><b>Předporodní workshop</b><small>[místo] · již brzy</small></span><a href="#workshop" class="btn2">Více</a></li><li class="cal-i" data-type="jine"><span class="cal-d"><b>[den]</b><small>[měsíc]</small></span><span><b>[Další akce]</b><small>[popis]</small></span></li></ul></div>
+    <div class="card" id="z-pa"><h3>Jak na to? Porodní asistentka</h3>
+     <div data-paw="early"><p><b>Individuální konzultace: táta</b></p><p class="muted">Hodina jen pro tebe s Eliškou, online. Zeptáš se na všechno, na co se jinde ptát nechceš.</p></div>
+     <div data-paw="mid" hidden=""><p><b>Příprava k porodu ve dvou</b></p><p class="muted">Dvě setkání po dvou hodinách u vás doma nebo online. Ideálně teď, ve 3. trimestru.</p></div>
+     <div data-paw="late" hidden=""><p><b>Návštěva doma po porodu a laktační poradenství</b></p><p class="muted">Až budete doma, přijede Eliška: kojení, koupání, spánek a jasné rady pro tebe.</p></div>
+     <p class="s-member" style="margin:0"><b>Jako člen máš členské ceny.</b></p><div class="row"><a href="#obchod" class="btn2" data-shopf="pa">Služby a ceny</a></div></div>
     <div class="card" id="z-ws"><h3>Moje workshopy</h3><p class="muted if-nores">Zatím žádná rezervace. Workshop připravujeme.</p><p class="if-res"><b>Máš rezervované místo.</b> Až vypíšeme termín ve tvém kraji, dáme vědět jako prvnímu.</p><p class="s-member">Po 3 zaplacených měsících v Klubu máš workshop za 4 990 Kč místo 7 990 Kč.</p><div class="row if-nores"><a href="#workshop" class="btn2">Rezervovat si místo</a></div></div>
     <div class="card" id="z-ucet"><h3>Účet</h3>
      <p class="s-free">Plán: <b>Účet zdarma</b> · <a href="#klub">Přejít do Klubu</a></p>
      <p class="s-member">Plán: <b>Klub PLENNY · Manuál TEP</b> · 390 Kč měsíčně, zrušíš kdykoli · <a href="#zona">Faktury</a> · <a href="#zona">Zrušit členství</a></p>
-     <label class="opt"><input type="checkbox" checked=""><span><b>Týdenní newsletter: 3 tipy podle fáze</b><small class="muted">Podle termínu porodu v O mně a rodině.</small></span></label>
+     <label class="opt"><input type="checkbox" checked=""><span><b>3 rady na neděli</b><small class="muted">Podle termínu porodu v O mně a rodině.</small></span></label>
     </div>
    </div>
    <div class="zpanel" data-zt="osobni" hidden="">
@@ -1426,7 +1478,7 @@ body.editing .ftr-claim.fx .w{opacity:1}
    <div class="ftr-brand"><a href="#uvod" class="mark" style="color:#fff;text-decoration:none"><span class="wm">Plenny</span></a><p class="ftr-claim2">O těhotenství v pánském stylu</p><p>Web pro chlapy, kteří čekají dítě, právě se jim narodilo – nebo to celé zpracovávají. Prakticky, s fakty a s respektem k ženám.</p><p class="ftr-small">Obsah je informativní a nenahrazuje lékaře, porodní asistentku ani psychologa.</p></div>
    <div><h4>Průvodce a blog</h4><ul><li><a href="#pruvodce">Praktické návody</a></li><li><a href="#kapitola">10 zvyků</a></li><li><a href="#kapitola">Spánkový deficit</a></li><li><a href="#kapitola">Stres a vztek</a></li><li><a href="#pruvodce" data-phase="po-porodu">Pomoc sobě i okolí</a></li><li><a href="#pruvodce">Blog</a></li></ul></div>
    <div><h4>Komunita</h4><ul><li><a href="#cage">Honest Cage – anonymní sdílení</a></li><li><a href="#myty">Mýty</a></li><li><a href="#dotaznik">Jaký je můj tátovský styl?</a></li><li><a href="#kalkulacka">PLENNY Kalkulačka</a></li><li><a href="#klub">Klub PLENNY ★</a></li><li><a href="#obchod">E-shop</a></li><li><a href="#obchod">Jak na to? Porodní asistentka</a></li><li><a href="#workshop">Předporodní workshop</a></li><li><a href="#klub">Výbava pro tátu</a></li></ul></div>
-   <div><h4>Účet a info</h4><ul><li><a href="#zona">Můj profil</a></li><li><a href="#klub">Časté otázky</a></li><li><a href="#uvod">O nás</a></li><li><a href="mailto:ahoj@plenny.cz">[ahoj@plenny.cz]</a></li></ul></div>
+   <div><h4>Účet a info</h4><ul><li><a href="#zona">Můj profil</a></li><li><a href="#klub">Časté otázky</a></li><li><a href="#onas">O nás</a></li><li><a href="mailto:ahoj@plenny.cz">[ahoj@plenny.cz]</a></li></ul></div>
   </div>
   <div class="ftr-bottom"><span>© 2026 PLENNY · Fotografie: Unsplash</span><span class="ftr-sos">V krizi volej <b>116 123</b> (nonstop, zdarma) nebo <b>112</b>.</span></div>
  </div>
@@ -1462,7 +1514,7 @@ function clean(el){var out='';el.childNodes.forEach(function(n){if(n.nodeType===
 
 
 /* routing */
-var PAGES=['uvod','pruvodce','myty','kapitola','cage','dotaznik','registrace','klub','obchod','workshop','kalkulacka','pokladna','zona'];
+var PAGES=['uvod','pruvodce','myty','kapitola','cage','dotaznik','registrace','klub','obchod','workshop','kalkulacka','onas','pokladna','zona'];
 function show(){var h=(location.hash||'#uvod').slice(1);if(PAGES.indexOf(h)<0)h='uvod';
  app.querySelectorAll('.page').forEach(function(p){p.hidden=p.getAttribute('data-page')!==h;});
  app.querySelectorAll('header nav a').forEach(function(a){var hh=(h==='myty'||h==='kapitola')?'pruvodce':h;if(a.getAttribute('href')==='#'+hh)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -1661,7 +1713,7 @@ var CAT={
  'vybava-l':{n:'Výbava pro tátu L',p:1990,t:'gift',sub:'dárek, platí 12 měsíců'},
  'vybava-xl':{n:'Výbava pro tátu XL',p:6490,t:'gift',sub:'dárek, platí 12 měsíců'},
  'poukaz-ws':{n:'Poukaz na Předporodní workshop',p:7990,t:'gift',sub:'platí 12 měsíců, převoditelný'},
- 'klub-m':{n:'Klub PLENNY',p:390,t:'mem',sub:'prvních 100 členů 290 Kč napořád · zrušíš kdykoli',per:' / měsíc'}
+ 'klub-m':{n:'Klub PLENNY',p:390,t:'mem',sub:'zrušíš kdykoli · 14 dní na vrácení peněz',per:' / měsíc'}
 };
 var cart=[];
 function kc(n){return n.toLocaleString('cs-CZ').replace(/\s/g,' ')+' Kč';}
@@ -1749,6 +1801,17 @@ app.querySelectorAll('.mise').forEach(function(ul){var pr=ul.nextElementSibling;
   document.getElementById('kalk-bars').innerHTML=parts.map(function(p){return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>'+p[0]+'</span><b>'+kc(p[1])+'</b></div><div style="height:8px;border-radius:99px;background:var(--surf2);margin:4px 0 10px"><i style="display:block;height:8px;border-radius:99px;background:var(--gold);width:'+(p[1]/mx*100)+'%"></i></div>';}).join('');}
  f.addEventListener('input',calc);calc();
  var b=document.getElementById('kalk-send');if(b)b.addEventListener('click',function(){var m=document.getElementById('kalk-mail');if(!m.value||m.value.indexOf('@')<0){m.focus();return;}document.querySelector('.kalk-ok').hidden=false;b.hidden=true;});
+})();
+
+;/* ===== doplňky: filtr e-shopu z odkazů, dárek v pokladně, porodní asistentka podle týdne ===== */
+(function(){var app=document.getElementById('app');if(!app)return;
+ app.addEventListener('click',function(e){var a=e.target.closest('[data-shopf]');if(!a)return;var f=a.getAttribute('data-shopf');setTimeout(function(){var b=app.querySelector('.sf[data-f="'+f+'"]');if(b)b.click();},60);});
+ function giftCheck(){var g=app.querySelector('#co-gift');if(!g||typeof cart==='undefined')return;g.hidden=!cart.some(function(id){return CAT[id]&&CAT[id].t==='gift';});}
+ if(typeof renderCart==='function'){var _rc=renderCart;renderCart=function(){_rc();giftCheck();};}
+ giftCheck();
+ function paWeek(){var w=parseInt((app.querySelector('.wk')||{}).textContent,10)||0,k=w>=37?'late':w>=28?'mid':'early';app.querySelectorAll('[data-paw]').forEach(function(x){x.hidden=x.getAttribute('data-paw')!==k;});}
+ if(typeof window.wkUpdate==='function'){var _wu=window.wkUpdate;window.wkUpdate=function(){_wu();paWeek();};}
+ paWeek();app.addEventListener('input',function(){setTimeout(paWeek,0);});app.addEventListener('change',function(){setTimeout(paWeek,0);});
 })();
 </script>
 </body></html>
