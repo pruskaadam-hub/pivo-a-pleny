@@ -39,6 +39,17 @@ python3 -m http.server 8000
 ADMIN_BUNDLE_KEY='…base64…' node tools/encrypt-admin.mjs
 ```
 
+### Business kalkulačka
+
+V administraci vpravo dole je tlačítko **Business kalkulačka** (nebo `/admin/#kalkulacka`).
+Je to samostatný zašifrovaný soubor `admin/kalkulacka.enc.json`, data ukládá do Supabase
+(tabulka `scenarios`, řádek `pipeline`). Čitelný zdroj je `admin-src/kalkulacka.html`.
+Po úpravě zašifruj stejným klíčem:
+
+```bash
+ADMIN_BUNDLE_KEY='…base64…' node tools/encrypt-kalkulacka.mjs
+```
+
 Pozor: jde o šifrování obsahu ve statickém webu, ne o serverové přihlášení. Pro skutečná data členů bude potřeba backend.
 
 ## Backend (Supabase)
