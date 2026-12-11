@@ -192,7 +192,7 @@ a.card .more{margin-top:auto;font-weight:700;padding-top:6px}
 .cage-notes p{margin:0 0 18px}
 .ticker{background:var(--gold);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap}
 .ticker-in{display:inline-block;padding:14px 0;animation:tick 60s linear infinite}
-.ticker span{font:600 20px "Inter Tight",sans-serif;letter-spacing:-.01em;margin-right:48px}.ticker span::after{content:"✕";margin-left:48px;font-size:14px;vertical-align:middle}
+.ticker span{font:600 20px "Inter Tight",sans-serif;letter-spacing:-.01em;margin-right:72px}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .wallsec{position:relative;padding-bottom:0}.wallsec>.wrap{padding-bottom:56px}
 .wall-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px}.wall-head h2{margin:0;font-size:clamp(48px,8vw,96px)}
@@ -568,6 +568,61 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
 .metr .mt-me{text-align:center;margin:12px 0 0}.metr .mt-me .btn2:disabled{opacity:.4;cursor:default}
 @media(max-width:600px){.metr .mt-case{width:52px;border-radius:16px 0 0 16px}.metr .mt-sea{height:64px}.metr .mt-line{left:calc(52px + (100% - 52px)/2)}.metr .mt-wrap::before{left:52px;width:32px}.metr .mt-cta{min-width:0;flex:1;padding:0 14px;font-size:15px}.metr .mt-det h3{font-size:22px}}
 .ptab[data-ph="snazime"]{--pc:#E3E6EA}.ptab[data-ph="tehotenstvi"]{--pc:#FFC300}.ptab[data-ph="porod"]{--pc:#FF5D73}.ptab[data-ph="po-porodu"]{--pc:#5AC8FA}.ptab .n{border-color:var(--pc)}.ptab:hover{border-color:var(--pc)}.ptab[aria-pressed="true"]{background:var(--pc);border-color:var(--pc)}.ptab[aria-pressed="true"] .n{border-color:var(--ink)}
+li small.was{display:block;color:var(--muted);font-size:14px;font-weight:500;margin-top:2px}.dark li small.was{color:#B6BECA}
+
+.cage-intro{background:var(--ink);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+.cage-intro::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(255,255,255,.06) 58px 64px);pointer-events:none}
+.ci-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.cage-intro .cage-h{margin-bottom:24px}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.trust details{border:1.5px solid #3A4250;border-radius:16px;padding:0;max-width:100%}
+.trust summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;color:#fff}
+.trust summary::-webkit-details-marker{display:none}
+.trust summary svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trust details[open]{border-color:var(--gold);background:#0E1621}
+.trust details p{margin:0;padding:0 16px 14px;font-size:14px;color:#B6BECA;max-width:300px}
+.ci-cta .btn2{color:#fff;border-color:#fff}
+.feat{margin:0;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:22px;padding:28px;box-shadow:8px 8px 0 #fff;transform:rotate(1deg);display:flex;flex-direction:column;gap:14px;min-height:260px}
+.feat-tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--gold);padding:4px 10px;border-radius:99px}
+.feat blockquote{margin:0;font:600 clamp(20px,2.4vw,28px)/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em;flex:1;transition:opacity .25s ease}
+.feat figcaption{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.feat-nav{display:flex;justify-content:flex-end}
+.feat-btn{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:#fff;font:700 15px "Inter Tight",sans-serif;cursor:pointer}
+.feat-btn:hover{background:var(--ink);color:var(--gold)}
+.stamp i{font-style:normal;opacity:.6;margin-left:4px}
+.slip blockquote.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.slip blockquote.open{display:block}
+.more-l{background:none;border:0;padding:0;font:700 14px "Inter Tight",sans-serif;text-decoration:underline;cursor:pointer;color:var(--ink);margin-top:6px}
+.react{gap:8px}
+.react button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;font-size:14px}
+.react button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.react .r-main{border-color:var(--ink);font-weight:700}
+.react button[aria-pressed="true"] svg{stroke:var(--ink)}
+.react b.pop{animation:rpop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes rpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+.nudge{margin:10px 0 0;font-size:14px;font-weight:600}.nudge a{font-weight:800}
+.wall-more{text-align:center;margin-top:8px}
+.cage-write{padding:64px 0}
+.cw-wrap{position:relative;max-width:860px}
+.cw-h{color:#fff;margin-bottom:16px}
+.cw-steps{list-style:none;display:flex;gap:8px;padding:0;margin:0 0 24px;counter-reset:st}
+.cw-steps li{counter-increment:st;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#6B7380}
+.cw-steps li::before{content:counter(st);width:28px;height:28px;border-radius:99px;border:2px solid #3A4250;display:flex;align-items:center;justify-content:center;font-size:13px}
+.cw-steps li+li::after{content:none}
+.cw-steps li+li{margin-left:14px}
+.cw-steps li.on{color:#fff}.cw-steps li.on::before{border-color:var(--gold);background:var(--gold);color:var(--ink)}
+.cw-steps li.done::before{content:"✓";border-color:var(--gold);color:var(--gold)}
+.cw-q{color:#B6BECA;margin:0 0 12px}
+.starters{display:flex;flex-wrap:wrap;gap:10px}
+.starter{min-height:48px;padding:0 18px;border-radius:14px;border:2px solid #3A4250;background:#0E1621;color:#fff;font:600 16px "Inter Tight",sans-serif;cursor:pointer;text-align:left;transition:border-color .18s,background-color .18s}
+.starter:hover{border-color:var(--gold)}.starter.own{border-style:dashed;color:#B6BECA}
+.cw-row{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.cw-row .btn{margin-left:auto}
+.cw-back{background:none;border:0;color:#B6BECA;font:600 15px "Inter Tight",sans-serif;cursor:pointer;min-height:44px}
+.cw-step[data-step="3"] .cagree{flex:none}
+.cw-sos{margin:32px 0 0;padding-top:18px;border-top:1px solid #2A3340;font-size:14px;color:#B6BECA}.cw-sos b{color:#fff}
+@media(max-width:860px){.ci-grid{grid-template-columns:1fr;gap:32px}.feat{transform:none;box-shadow:6px 6px 0 #fff}.cw-steps li span{display:none}}
+@media(prefers-reduced-motion:reduce){.react b.pop{animation:none}}
 </style></head><body data-state="host">
 <div id="app"></div>
 <template id="tpl">
@@ -648,7 +703,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
     <span class="plan-badge">Doporučujeme</span>
     <h3>Klub PLENNY</h3><p class="plan-for">Pro tátu, který se chce připravit pořádně.</p>
     <p class="plan-price"><b>390 Kč</b> / měsíc</p><p class="plan-sub">Zrušíš kdykoli jedním klikem<br>Do 14 dnů vrátíme peníze bez otázek</p>
-    <p class="plan-plus">Vše zdarma, navíc:</p><ul class="checklist"><li class="ok">Celý Rozbor tátovského stylu</li><li class="ok">Manuál TEP – 40 týdnů: kapitola na každý týden podle tvého stylu</li><li class="ok">Po porodu plynule Manuál ŠPUNT – 1. rok</li><li class="ok">Taháky: nejdůležitější témata hned po vstupu</li><li class="ok">Honest Cage: můžeš i psát</li><li class="ok">Fotříci: online Q&amp;A setkání za 690 Kč, jen pro členy</li><li class="ok">První konzultace s porodní asistentkou pro pár zdarma</li><li class="ok">Knihy Táta od nuly za 349 Kč místo 490 Kč</li><li class="ok">Předporodní workshop za 4 990 Kč místo 7 990 Kč*</li></ul>
+    <p class="plan-plus">Vše zdarma, navíc:</p><ul class="checklist"><li class="ok">Rozbor tátovského stylu</li><li class="ok">Manuál TEP – 40 týdnů: kapitola na každý týden podle tvého stylu</li><li class="ok">Po porodu Manuál ŠPUNT na 1. rok</li><li class="ok">Taháky: nejdůležitější témata do kapsy</li><li class="ok">Honest Cage: můžeš i psát</li><li class="ok">Fotříci: online Q&amp;A setkání za 690 Kč</li><li class="ok">Konzultace s porodní asistentkou pro pár zdarma</li><li class="ok"><span>Knihy Táta od nuly za 349 Kč<small class="was">místo 490 Kč</small></span></li><li class="ok"><span>Předporodní workshop za 4 990 Kč*<small class="was">místo 7 990 Kč</small></span></li></ul>
     <div class="plan-pick" role="group" aria-label="Způsob platby" data-noedit=""><button type="button" class="pp-opt" data-pick="klub-3m" aria-pressed="true"><span class="pp-badge">−20 %</span><b>3 měsíce</b><span>936 Kč</span><small><s>1 170 Kč</s> · pak 390 Kč / měs.</small></button><button type="button" class="pp-opt" data-pick="klub-m" aria-pressed="false"><b>Měsíčně</b><span>390 Kč</span><small>platba každý měsíc</small></button></div><a href="#pokladna" class="btn s-notmember pp-cta" data-buy="klub-3m">Chci do Klubu</a>
    </div>
   </div>
@@ -661,7 +716,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
  <div class="sec gift-sec s-notmember"><div class="wrap">
   <div class="sec-head"><h2>Hledáš dárek <span class="hl">pro budoucího tátu?</span></h2><p class="lead">Pro partnerky, mámy a tchyně. Výbava pro tátu přijde jako dárkový list v den, který vybereš, a platí 12 měsíců.</p></div>
   <div class="gift-row">
-   <a href="#obchod" class="gift-card" data-shopf="gift"><b>Výbava pro tátu M</b><span>Tátovský styl, 3 měsíce Klubu a kniha</span><em>1 290 Kč</em></a>
+   <a href="#obchod" class="gift-card" data-shopf="gift"><b>Výbava pro tátu M</b><span>Tátovský styl, 3 měsíce v Klubu PLENNY a e-book pro nastávající otce</span><em>1 290 Kč</em></a>
    <a href="#obchod" class="gift-card" data-shopf="gift"><b>Výbava pro tátu L</b><span>Jako M a online setkání Fotříci</span><em>1 990 Kč</em></a>
    <a href="#obchod" class="gift-card hot" data-shopf="gift"><i>Hlavní dárek</i><b>Výbava pro tátu XL</b><span>Klub, kniha a místo na Předporodním workshopu</span><em>6 490 Kč</em></a>
   </div>
@@ -669,7 +724,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
  </div></div>
 <div class="sec surf pa-sec"><div class="wrap pa-grid">
   <div class="pa-who"><div class="ph pa-photo">[Fotka Elišky]</div><p class="muted" style="margin:10px 0 0;font-size:14px">Eliška Řezáčová, porodní asistentka · [X] let praxe · [Y]+ porodů</p></div>
-  <div><h2>Porodní asistentka <span class="hl">pro tebe i pro ni.</span></h2><p class="lead">Jak na to? Osobně, online nebo u vás doma. Doprava po Brně a okolí zdarma, členové Klubu za členské ceny.</p>
+  <div><h2>Porodní asistentka <span class="hl">pro tebe, pro ni, pro vás oba.</span></h2><p class="lead">Jak na to? Osobně, online nebo u vás doma. Doprava po Brně a okolí zdarma, členové Klubu za členské ceny.</p>
    <div class="pa-list"><a href="#obchod" class="pa-item" data-shopf="pa"><b>Individuální konzultace: táta</b><span>Hodina jen pro tebe, online nebo osobně</span><em>1 290 Kč · s Klubem 890 Kč</em></a><a href="#obchod" class="pa-item" data-shopf="pa"><b>Příprava k porodu ve dvou</b><span>Dvě setkání po dvou hodinách</span><em>7 990 Kč · s Klubem 6 990 Kč</em></a><a href="#obchod" class="pa-item" data-shopf="pa"><b>Návštěva doma po porodu</b><span>Dvě hodiny u vás doma</span><em>3 490 Kč · s Klubem 2 990 Kč</em></a></div>
    <div class="row" style="margin-top:20px"><a href="#obchod" class="btn" data-shopf="pa">Všechny služby</a></div></div>
  </div></div>
@@ -1191,40 +1246,59 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
 
 <!-- ============ CAGE ============ -->
 <section class="page" data-page="cage" hidden="">
- <div class="cage-hero" id="cage-hero"><div class="wrap cage-grid">
-  <div>
+ <div class="ticker" aria-hidden="true" data-noedit=""><div class="ticker-in"><span>Nejvíc jsem se bál, když…</span><span>Nikomu jsem neřekl, že…</span><span>Na porod vzpomínám tak, že…</span><span>Od narození se mi změnilo…</span><span>Kdyby se mě někdo zeptal, jak se mám, řekl bych…</span><span>Nejvíc jsem se bál, když…</span><span>Nikomu jsem neřekl, že…</span><span>Na porod vzpomínám tak, že…</span><span>Od narození se mi změnilo…</span><span>Kdyby se mě někdo zeptal, jak se mám, řekl bych…</span></div></div>
+ <div class="cage-intro"><div class="wrap ci-grid">
+  <div class="ci-l">
    <h1 class="cage-h">Řekni to tady.<br><span class="muted">Nikdo neví, že jsi to ty.</span></h1>
-   <form id="cage-form" class="confess-form">
+   <div class="trust" data-noedit="">
+    <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Anonymně</summary><p>Nechceme jméno ani e-mail. Neukládáme IP adresu k příspěvku.</p></details>
+    <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Moderovaně</summary><p>Každý příspěvek si přečte člověk. Nic, co uráží nebo ponižuje.</p></details>
+    <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>Bez soudů</summary><p>Reagovat může každý, ale bez komentářů a hejtů.</p></details>
+   </div>
+   <div class="row ci-cta"><a href="#cage" class="btn" data-cage-write>Napsat svou</a><a href="#cage" class="btn2 ci-read" data-cage-read>Číst zeď ↓</a></div>
+  </div>
+  <figure class="feat" aria-live="polite" data-noedit="">
+   <span class="feat-tag">Zpověď ze zdi</span>
+   <blockquote id="feat-q"></blockquote>
+   <figcaption id="feat-m"></figcaption>
+   <div class="feat-nav"><button type="button" class="feat-btn" id="feat-next">Další zpověď →</button></div>
+  </figure>
+ </div></div>
+ <div class="sec surf wallsec" id="cage-wall"><div class="wrap">
+  <div class="wall-head"><h2>Zeď</h2><div class="row stamps" role="group" aria-label="Filtr" data-noedit=""><button class="stamp wf" aria-pressed="true" data-f="vse">Vše <i></i></button><button class="stamp wf" aria-pressed="false" data-f="teh">Těhotenství <i></i></button><button class="stamp wf" aria-pressed="false" data-f="por">Porod <i></i></button><button class="stamp wf" aria-pressed="false" data-f="po">Po porodu <i></i></button><button class="stamp wf" aria-pressed="false" data-f="par">Píše partnerka <i></i></button></div></div>
+  <div class="wall2" id="wall">
+   <article class="slip" data-f="por" style="--r:-1.2deg"><span class="slip-meta">Porod · těsně po porodu</span><blockquote class="clamp">„[Příběh od táty – porod, 3–4 věty: co se dělo na sále a co v tu chvíli cítil]“</blockquote><div class="react" data-noedit=""><button type="button" class="r-main" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>Mám to stejně <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v3m0-1a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l1 2"/></svg>Držím palce <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Díky <b>0</b></button></div><p class="nudge" hidden>Máš to podobně? <a href="#cage" data-cage-write>Napiš svou →</a></p></article>
+   <article class="slip" data-f="teh" style="--r:0.8deg"><span class="slip-meta">Těhotenství · čekáme</span><blockquote class="clamp">„[Krátký příběh – těhotenství, 1–2 věty]“</blockquote><div class="react" data-noedit=""><button type="button" class="r-main" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>Mám to stejně <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v3m0-1a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l1 2"/></svg>Držím palce <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Díky <b>0</b></button></div><p class="nudge" hidden>Máš to podobně? <a href="#cage" data-cage-write>Napiš svou →</a></p></article>
+   <article class="slip" data-f="po" style="--r:-0.4deg"><span class="slip-meta">Po porodu · dítě do 1 roku</span><blockquote class="clamp">„[Delší příběh – po porodu, 4–6 vět: vztek, únava, pocit selhání a co mu pomohlo]“</blockquote><div class="react" data-noedit=""><button type="button" class="r-main" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>Mám to stejně <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v3m0-1a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l1 2"/></svg>Držím palce <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Díky <b>0</b></button></div><p class="nudge" hidden>Máš to podobně? <a href="#cage" data-cage-write>Napiš svou →</a></p></article>
+   <article class="slip" data-f="par" style="--r:1.4deg"><span class="slip-meta">Píše partnerka</span><blockquote class="clamp">„[Příběh od partnerky, 2–3 věty: co na něm viděla a co nevěděla]“</blockquote><div class="react" data-noedit=""><button type="button" class="r-main" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>Mám to stejně <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v3m0-1a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l1 2"/></svg>Držím palce <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Díky <b>0</b></button></div><p class="nudge" hidden>Máš to podobně? <a href="#cage" data-cage-write>Napiš svou →</a></p></article>
+   <article class="slip" data-f="por" style="--r:-0.9deg"><span class="slip-meta">Porod · čekáme</span><blockquote class="clamp">„[Krátký příběh – strach před porodem, 1–2 věty]“</blockquote><div class="react" data-noedit=""><button type="button" class="r-main" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>Mám to stejně <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v3m0-1a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l1 2"/></svg>Držím palce <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Díky <b>0</b></button></div><p class="nudge" hidden>Máš to podobně? <a href="#cage" data-cage-write>Napiš svou →</a></p></article>
+   <article class="slip" data-f="po" style="--r:0.6deg"><span class="slip-meta">Po porodu · těsně po porodu</span><blockquote class="clamp">„[Příběh – první noci doma, 2–3 věty]“</blockquote><div class="react" data-noedit=""><button type="button" class="r-main" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>Mám to stejně <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v3m0-1a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l1 2"/></svg>Držím palce <b>0</b></button><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Díky <b>0</b></button></div><p class="nudge" hidden>Máš to podobně? <a href="#cage" data-cage-write>Napiš svou →</a></p></article>
+  </div>
+  <div class="wall-more"><button type="button" class="btn2" id="wall-more" hidden>Načíst další</button></div>
+ </div></div>
+ <div class="cage-hero cage-write" id="cage-hero"><div class="wrap cw-wrap">
+  <h2 class="cw-h">Tvoje zpověď</h2>
+  <ol class="cw-steps" aria-label="Kroky" data-noedit=""><li class="on">Začátek</li><li>Text</li><li>Odeslat</li></ol>
+  <form id="cage-form" class="confess-form">
+   <div class="cw-step" data-step="1">
+    <p class="cw-q">Jak začneš?</p>
+    <div class="starters" data-noedit=""><button type="button" class="starter">Nikomu jsem neřekl, že…</button><button type="button" class="starter">Nejvíc jsem se bál, když…</button><button type="button" class="starter">Na porod vzpomínám tak, že…</button><button type="button" class="starter">Od narození se mi změnilo…</button><button type="button" class="starter">Kdyby se mě někdo zeptal, jak se mám, řekl bych…</button><button type="button" class="starter own">Vlastními slovy</button></div>
+   </div>
+   <div class="cw-step" data-step="2" hidden>
     <label class="sr" for="confess">Tvoje zpověď</label>
     <textarea id="confess" class="confess" maxlength="1500" rows="4" placeholder="Nikomu jsem neřekl, že…"></textarea>
-    <div class="cage-ctl" data-noedit="">
-     <div class="cgroup" role="radiogroup" aria-label="Téma"><span>Téma</span><button type="button" class="cchip" data-g="t" aria-pressed="true">Porod</button><button type="button" class="cchip" data-g="t" aria-pressed="false">Moje myšlenky</button><button type="button" class="cchip" data-g="t" aria-pressed="false">Vztahy</button><button type="button" class="cchip" data-g="t" aria-pressed="false">Otcovství a dítě</button><button type="button" class="cchip" data-g="t" aria-pressed="false">Píšu jako partnerka</button></div>
-     <div class="cgroup" role="radiogroup" aria-label="Kde jsi teď"><span>Kde jsi teď</span><button type="button" class="cchip" data-g="k" aria-pressed="true">Čekáme</button><button type="button" class="cchip" data-g="k" aria-pressed="false">Těsně po porodu</button><button type="button" class="cchip" data-g="k" aria-pressed="false">Dítě do 1 roku</button><button type="button" class="cchip" data-g="k" aria-pressed="false">Dítě starší</button></div>
-     <div class="csend"><label class="cagree"><input type="checkbox" id="cage-ok"> Souhlasím s anonymním zveřejněním po moderaci. Redakce může text zkrátit kvůli anonymitě.</label><span class="ccount" id="ccount">0 / 1500</span><button type="submit" class="btn" id="cage-send">Pustit to ven</button></div>
-     <p class="cthanks" id="cthanks" hidden="">Díky, že ses svěřil. Zpověď čeká na moderaci a do pár dní se objeví na zdi. Už jen tím, žes to napsal, jsi udělal hodně.</p>
-    </div>
-   </form>
-  </div>
-  <aside class="cage-notes" aria-label="Pravidla">
-   <p><b>Anonymně.</b> Nechceme jméno ani e-mail. Neukládáme IP adresu k příspěvku.</p>
-   <p><b>Moderovaně.</b> Každý příspěvek si přečte člověk. Nic, co uráží nebo ponižuje.</p>
-   <p><b>Bez soudů.</b> Reagovat může každý. Nečekej ale pro komentáře nebo hejty.</p>
-  </aside>
+    <div class="cw-row"><button type="button" class="cw-back">← Zpět</button><span class="ccount" id="ccount">0 / 1500</span><button type="button" class="btn cw-next" id="cw-next">Pokračovat</button></div>
+   </div>
+   <div class="cw-step cage-ctl" data-step="3" hidden data-noedit="">
+    <div class="cgroup" role="radiogroup" aria-label="Téma"><span>Téma</span><button type="button" class="cchip" data-g="t" aria-pressed="true">Porod</button><button type="button" class="cchip" data-g="t" aria-pressed="false">Moje myšlenky</button><button type="button" class="cchip" data-g="t" aria-pressed="false">Vztahy</button><button type="button" class="cchip" data-g="t" aria-pressed="false">Otcovství a dítě</button><button type="button" class="cchip" data-g="t" aria-pressed="false">Píšu jako partnerka</button></div>
+    <div class="cgroup" role="radiogroup" aria-label="Kde jsi teď"><span>Kde jsi teď</span><button type="button" class="cchip" data-g="k" aria-pressed="true">Čekáme</button><button type="button" class="cchip" data-g="k" aria-pressed="false">Těsně po porodu</button><button type="button" class="cchip" data-g="k" aria-pressed="false">Dítě do 1 roku</button><button type="button" class="cchip" data-g="k" aria-pressed="false">Dítě starší</button></div>
+    <label class="cagree"><input type="checkbox" id="cage-ok"> Souhlasím s anonymním zveřejněním po moderaci. Redakce může text zkrátit kvůli anonymitě.</label>
+    <div class="cw-row"><button type="button" class="cw-back">← Zpět</button><button type="submit" class="btn" id="cage-send">Pustit to ven</button></div>
+   </div>
+   <p class="cthanks" id="cthanks" hidden="">Díky, že ses svěřil. Zpověď čeká na moderaci a do pár dní se objeví na zdi. Už jen tím, žes to napsal, jsi udělal hodně.</p>
+  </form>
+  <p class="cw-sos">Jde ti o život nebo o bezpečí dítěte? Honest Cage není krizová linka. Volej <b>116 123</b> (nonstop, zdarma) nebo <b>112</b>.</p>
  </div></div>
- <div class="ticker" aria-hidden="true" data-noedit=""><div class="ticker-in"><span>Nejvíc jsem se bál, když…</span><span>Nikomu jsem neřekl, že…</span><span>Na porod vzpomínám tak, že…</span><span>Od narození se mi změnilo…</span><span>Kdyby se mě někdo zeptal, jak se mám, řekl bych…</span><span>Nejvíc jsem se bál, když…</span><span>Nikomu jsem neřekl, že…</span><span>Na porod vzpomínám tak, že…</span><span>Od narození se mi změnilo…</span><span>Kdyby se mě někdo zeptal, jak se mám, řekl bych…</span></div></div>
- <div class="sec surf wallsec"><div class="wrap">
-  <div class="wall-head"><h2>Zeď</h2><div class="row stamps" role="group" aria-label="Filtr" data-noedit=""><button class="stamp wf" aria-pressed="true" data-f="vse">Vše</button><button class="stamp wf" aria-pressed="false" data-f="teh">Těhotenství</button><button class="stamp wf" aria-pressed="false" data-f="por">Porod</button><button class="stamp wf" aria-pressed="false" data-f="po">Po porodu</button><button class="stamp wf" aria-pressed="false" data-f="par">Píše partnerka</button></div></div>
-  <div class="wall2" id="wall">
-   <article class="slip" data-f="por" style="--r:-1.2deg"><span class="slip-meta">Porod · těsně po porodu</span><blockquote>„[Příběh od táty – porod, 3–4 věty: co se dělo na sále a co v tu chvíli cítil]“</blockquote><div class="react" data-noedit=""><button type="button" aria-pressed="false">Mám to stejně <b>0</b></button><button type="button" aria-pressed="false">Držím palce <b>0</b></button><button type="button" aria-pressed="false">Díky, že to píšeš <b>0</b></button></div></article>
-   <article class="slip" data-f="teh" style="--r:0.8deg"><span class="slip-meta">Těhotenství · čekáme</span><blockquote>„[Krátký příběh – těhotenství, 1–2 věty]“</blockquote><div class="react" data-noedit=""><button type="button" aria-pressed="false">Mám to stejně <b>0</b></button><button type="button" aria-pressed="false">Držím palce <b>0</b></button><button type="button" aria-pressed="false">Díky, že to píšeš <b>0</b></button></div></article>
-   <article class="slip" data-f="po" style="--r:-0.4deg"><span class="slip-meta">Po porodu · dítě do 1 roku</span><blockquote>„[Delší příběh – po porodu, 4–6 vět: vztek, únava, pocit selhání a co mu pomohlo]“</blockquote><div class="react" data-noedit=""><button type="button" aria-pressed="false">Mám to stejně <b>0</b></button><button type="button" aria-pressed="false">Držím palce <b>0</b></button><button type="button" aria-pressed="false">Díky, že to píšeš <b>0</b></button></div></article>
-   <article class="slip" data-f="par" style="--r:1.4deg"><span class="slip-meta">Píše partnerka</span><blockquote>„[Příběh od partnerky, 2–3 věty: co na něm viděla a co nevěděla]“</blockquote><div class="react" data-noedit=""><button type="button" aria-pressed="false">Mám to stejně <b>0</b></button><button type="button" aria-pressed="false">Držím palce <b>0</b></button><button type="button" aria-pressed="false">Díky, že to píšeš <b>0</b></button></div></article>
-   <article class="slip" data-f="por" style="--r:-0.9deg"><span class="slip-meta">Porod · čekáme</span><blockquote>„[Krátký příběh – strach před porodem, 1–2 věty]“</blockquote><div class="react" data-noedit=""><button type="button" aria-pressed="false">Mám to stejně <b>0</b></button><button type="button" aria-pressed="false">Držím palce <b>0</b></button><button type="button" aria-pressed="false">Díky, že to píšeš <b>0</b></button></div></article>
-   <article class="slip" data-f="po" style="--r:0.6deg"><span class="slip-meta">Po porodu · těsně po porodu</span><blockquote>„[Příběh – první noci doma, 2–3 věty]“</blockquote><div class="react" data-noedit=""><button type="button" aria-pressed="false">Mám to stejně <b>0</b></button><button type="button" aria-pressed="false">Držím palce <b>0</b></button><button type="button" aria-pressed="false">Díky, že to píšeš <b>0</b></button></div></article>
-  </div>
- </div>
- <div class="sos"><div class="wrap"><b>Jde ti o život nebo o bezpečí dítěte?</b> Honest Cage není krizová linka. Volej hned <a href="#pruvodce" data-phase="po-porodu">116 123</a> (nonstop) nebo <b>112</b>.</div></div>
- </div>
  <div class="next"><div class="wrap"><div><h3>Chceš to probrat s dalšími táty? Na Fotřících v Klubu.</h3></div><a href="#klub" class="btn s-notmember">Co je v Klubu</a><a href="#zona" class="btn s-member" data-zjump="z-kal">Termíny Fotříků</a></div></div>
 </section>
 
@@ -1253,7 +1327,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
    <div class="card pop" style="margin-top:36px;max-width:760px"><span class="tag g">Tvůj tátovský styl</span><h2 id="r-name" data-noedit="">Strážce</h2><p id="r-desc" data-noedit=""></p><div class="row"><button class="btn2 copy" type="button">Sdílet výsledek</button></div></div>
    <div class="card pop s-notmember" style="margin-top:24px;max-width:760px;background:var(--gold)"><h3>Tvůj manuál pro tvůj styl a tvůj týden je připravený.</h3><p style="margin:0">Odemkni ho v Klubu PLENNY za 390 Kč měsíčně. Kapitola na každý týden, podaná tak, jak ti sedí.</p><div class="row"><a href="#pokladna" class="btn" data-buy="klub" style="background:var(--ink);color:var(--gold)">Odemknout manuál</a></div></div>
    <div class="lock" style="margin-top:24px;max-width:760px"><div class="blur"><h3>Celý rozbor tvého stylu</h3><p>Silné stránky: [2–3 věty]</p><p>Slabá místa: [2–3 věty]</p><h4>Plán na 4 týdny</h4><p>Týden 1: [úkol]</p></div>
-    <div class="ov"><div class="card"><span class="ico">🔒</span><h3 class="s-host">Ulož si výsledek</h3><h3 class="s-free">Odemkni celý rozbor a plán</h3><h3 class="s-member">Rozbor máš v Můj PLENNY Klub</h3><p class="muted s-host">Účet je zdarma. Uvidíš náhled rozboru a tipy podle týdne.</p><a href="#registrace" class="btn s-host">Uložit výsledek</a><p class="muted s-free">Celý Rozbor tátovského stylu a manuál na tvůj týden máš v Klubu PLENNY za 390 Kč měsíčně.</p><div class="row s-free" style="justify-content:center"><a href="#pokladna" class="btn" data-buy="klub">Odemknout v Klubu</a><a href="#klub" class="btn2">Co je v Klubu</a></div><a href="#zona" class="btn s-member">Otevřít rozbor</a></div></div></div>
+    <div class="ov"><div class="card"><span class="ico">🔒</span><h3 class="s-host">Ulož si výsledek</h3><h3 class="s-free">Odemkni celý rozbor a plán</h3><h3 class="s-member">Rozbor máš v Můj PLENNY Klub</h3><p class="muted s-host">Účet je zdarma. Uvidíš náhled rozboru a tipy podle týdne.</p><a href="#registrace" class="btn s-host">Uložit výsledek</a><p class="muted s-free">Rozbor tátovského stylu a manuál na tvůj týden máš v Klubu PLENNY za 390 Kč měsíčně.</p><div class="row s-free" style="justify-content:center"><a href="#pokladna" class="btn" data-buy="klub">Odemknout v Klubu</a><a href="#klub" class="btn2">Co je v Klubu</a></div><a href="#zona" class="btn s-member">Otevřít rozbor</a></div></div></div>
   </div>
  </div></div>
  <div class="next s-host"><div class="wrap"><div><h3>Ulož si výsledek – účet je zdarma.</h3></div><a href="#registrace" class="btn">Uložit výsledek</a></div></div>
@@ -1288,7 +1362,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
    <div class="fld"><span>Je to vaše první dítě?</span><div class="row" role="radiogroup"><label class="opt" style="flex:1 1 140px"><input type="radio" name="regfirst" value="ano" checked=""><span><b>Ano</b></span></label><label class="opt" style="flex:1 1 140px"><input type="radio" name="regfirst" value="ne"><span><b>Ne, další</b></span></label></div></div>
    <label class="opt"><input type="checkbox" checked=""><span><b>Posílejte mi 3 rady na neděli</b><small class="muted">Krátký e-mail podle vašeho týdne, odhlásíš jedním klikem.</small></span></label>
    <fieldset class="regm"><legend>Chceš rovnou do Klubu?</legend>
-    <p class="muted regm-hint">V Klubu PLENNY máš manuál na každý týden, taháky a celý Rozbor tátovského stylu.</p>
+    <p class="muted regm-hint">V Klubu PLENNY máš manuál na každý týden, taháky a Rozbor tátovského stylu.</p>
     <label class="opt"><input type="radio" name="regm" value="free" checked=""><span><b>Zatím jen účet zdarma</b><small class="muted">Do Klubu můžeš kdykoli později</small></span></label>
     <label class="opt"><input type="radio" name="regm" value="klub-3m"><span><b>Klub PLENNY · 3 měsíce za 936 Kč (−20 %)</b><small class="muted">Pak 390 Kč měsíčně · zrušíš kdykoli</small></span></label>
     <label class="opt"><input type="radio" name="regm" value="klub-m"><span><b>Klub PLENNY · 390 Kč / měsíc</b><small class="muted">Zrušíš kdykoli jedním klikem · do 14 dnů vrátíme peníze bez otázek</small></span></label>
@@ -1303,12 +1377,12 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
 
 <!-- ============ KLUB ============ -->
 <section class="page" data-page="klub" hidden="">
- <div class="dark sec"><div class="wrap"><div class="s-member"><h1>Jsi v Klubu <span class="hl">PLENNY.</span></h1><p class="muted" style="max-width:620px;font-size:20px">Tady je přehled, co ti členství dává. Kapitolu na tento týden, taháky a celý Rozbor tátovského stylu najdeš v Můj PLENNY Klub.</p><div class="row" style="margin-top:24px"><a href="#zona" class="btn">Otevřít Můj PLENNY Klub</a></div></div><div class="s-notmember"><h1>Za cenu <span class="hl">jedné večeře</span> měsíčně.</h1><p class="muted" style="max-width:620px;font-size:20px">Klub PLENNY za 390 Kč měsíčně. Víš, co tě čeká tento týden, máš taháky, které opravdu použiješ, a na workshop jdeš levněji.</p><div class="row" style="margin-top:24px"><a href="#plany" class="btn jump" data-to="plany">Co je v Klubu</a></div></div></div></div>
+ <div class="dark sec"><div class="wrap"><div class="s-member"><h1>Jsi v Klubu <span class="hl">PLENNY.</span></h1><p class="muted" style="max-width:620px;font-size:20px">Tady je přehled, co ti členství dává. Kapitolu na tento týden, taháky a Rozbor tátovského stylu najdeš v Můj PLENNY Klub.</p><div class="row" style="margin-top:24px"><a href="#zona" class="btn">Otevřít Můj PLENNY Klub</a></div></div><div class="s-notmember"><h1>Za cenu <span class="hl">jedné večeře</span> měsíčně.</h1><p class="muted" style="max-width:620px;font-size:20px">Klub PLENNY za 390 Kč měsíčně. Víš, co tě čeká tento týden, máš taháky, které opravdu použiješ, a na workshop jdeš levněji.</p><div class="row" style="margin-top:24px"><a href="#plany" class="btn jump" data-to="plany">Co je v Klubu</a></div></div></div></div>
  <div class="sec"><div class="wrap">
   <h2><span class="s-notmember">Tři věci, nic navíc.</span><span class="s-member">Co máš v Klubu.</span></h2>
   <div class="grid g3" style="margin-top:24px">
    <div class="card pop"><span class="tag g">Každý týden</span><h3>Manuál na tvůj týden</h3><p class="muted">Manuál TEP – 40 týdnů a po porodu Manuál ŠPUNT – 1. rok. Jedna kapitola týdně, podaná podle tvého tátovského stylu.</p></div>
-   <div class="card pop"><span class="tag g">Hned po vstupu</span><h3>Taháky, které použiješ</h3><p class="muted">Porodní taška a plán pro tátu, co říct, když nevíš jak, a další nejdůležitější témata. K tomu celý Rozbor tátovského stylu.</p></div>
+   <div class="card pop"><span class="tag g">Hned po vstupu</span><h3>Taháky, které použiješ</h3><p class="muted">Porodní taška a plán pro tátu, co říct, když nevíš jak, a další nejdůležitější témata. K tomu Rozbor tátovského stylu.</p></div>
    <div class="card pop"><span class="tag g">Setkání</span><h3>O 3 000 Kč levněji</h3><p class="muted">Předporodní workshop za 4 990 Kč místo 7 990 Kč po 3 měsících v Klubu. A Fotříci, online Q&amp;A setkání jen pro členy.</p></div>
   </div>
  </div></div>
@@ -1327,7 +1401,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
   <div class="sec-head"><h2>Tvoje členství.</h2></div>
   <div class="card pop member-card">
    <div class="row" style="justify-content:space-between;width:100%"><div><span class="tag g">Aktivní</span><h3 style="margin-top:8px">Klub PLENNY · Manuál TEP</h3><p class="muted" style="margin:0">390 Kč měsíčně · další platba [datum] · zrušíš kdykoli</p></div><a href="#zona" class="btn">Můj PLENNY Klub</a></div>
-   <ul class="checklist member-list"><li class="ok">Kapitola na každý týden podle tvého tátovského stylu (Manuál TEP, po porodu Manuál ŠPUNT)</li><li class="ok">Všechny taháky</li><li class="ok">Celý Rozbor tátovského stylu</li><li class="ok">Honest Cage: můžeš i psát</li><li class="ok">Fotříci: online Q&amp;A za 690 Kč, termíny v kalendáři</li><li class="ok">První konzultace s porodní asistentkou pro pár zdarma, další za 890 Kč</li><li class="ok">Knihy Táta od nuly za 349 Kč a služby porodní asistentky za členské ceny</li><li class="ok">Předporodní workshop za 4 990 Kč po 3 zaplacených měsících</li></ul>
+   <ul class="checklist member-list"><li class="ok">Kapitola na každý týden podle tvého tátovského stylu (Manuál TEP, po porodu Manuál ŠPUNT)</li><li class="ok">Všechny taháky</li><li class="ok">Rozbor tátovského stylu</li><li class="ok">Honest Cage: můžeš i psát</li><li class="ok">Fotříci: online Q&amp;A za 690 Kč, termíny v kalendáři</li><li class="ok">Konzultace s porodní asistentkou pro pár zdarma, další za 890 Kč</li><li class="ok">Knihy Táta od nuly za 349 Kč a služby porodní asistentky za členské ceny</li><li class="ok">Předporodní workshop za 4 990 Kč po 3 zaplacených měsících</li></ul>
    <p class="muted" style="margin:0;font-size:14px">Členství spravuješ v Můj PLENNY Klub → Účet: faktury, změna platební karty, zrušení.</p>
   </div>
  </div></div>
@@ -1344,7 +1418,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
     <span class="plan-badge">Doporučujeme</span>
     <h3>Klub PLENNY</h3><p class="plan-for">Pro tátu, který se chce připravit pořádně.</p>
     <p class="plan-price"><b>390 Kč</b> / měsíc</p><p class="plan-sub">Zrušíš kdykoli jedním klikem<br>Do 14 dnů vrátíme peníze bez otázek</p>
-    <p class="plan-plus">Vše zdarma, navíc:</p><ul class="checklist"><li class="ok">Celý Rozbor tátovského stylu</li><li class="ok">Manuál TEP – 40 týdnů: kapitola na každý týden podle tvého stylu</li><li class="ok">Po porodu plynule Manuál ŠPUNT – 1. rok</li><li class="ok">Taháky: nejdůležitější témata hned po vstupu</li><li class="ok">Honest Cage: můžeš i psát</li><li class="ok">Fotříci: online Q&amp;A setkání za 690 Kč, jen pro členy</li><li class="ok">První konzultace s porodní asistentkou pro pár zdarma</li><li class="ok">Knihy Táta od nuly za 349 Kč místo 490 Kč</li><li class="ok">Předporodní workshop za 4 990 Kč místo 7 990 Kč*</li></ul>
+    <p class="plan-plus">Vše zdarma, navíc:</p><ul class="checklist"><li class="ok">Rozbor tátovského stylu</li><li class="ok">Manuál TEP – 40 týdnů: kapitola na každý týden podle tvého stylu</li><li class="ok">Po porodu Manuál ŠPUNT na 1. rok</li><li class="ok">Taháky: nejdůležitější témata do kapsy</li><li class="ok">Honest Cage: můžeš i psát</li><li class="ok">Fotříci: online Q&amp;A setkání za 690 Kč</li><li class="ok">Konzultace s porodní asistentkou pro pár zdarma</li><li class="ok"><span>Knihy Táta od nuly za 349 Kč<small class="was">místo 490 Kč</small></span></li><li class="ok"><span>Předporodní workshop za 4 990 Kč*<small class="was">místo 7 990 Kč</small></span></li></ul>
     <div class="plan-pick" role="group" aria-label="Způsob platby" data-noedit=""><button type="button" class="pp-opt" data-pick="klub-3m" aria-pressed="true"><span class="pp-badge">−20 %</span><b>3 měsíce</b><span>936 Kč</span><small><s>1 170 Kč</s> · pak 390 Kč / měs.</small></button><button type="button" class="pp-opt" data-pick="klub-m" aria-pressed="false"><b>Měsíčně</b><span>390 Kč</span><small>platba každý měsíc</small></button></div><a href="#pokladna" class="btn s-notmember pp-cta" data-buy="klub-3m">Chci do Klubu</a><span class="plan-have s-member">Už jsi členem ✓</span>
    </div>
   </div>
@@ -1365,7 +1439,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
   <h2 style="margin-top:56px" id="darky">Výbava pro tátu.</h2>
   <p class="muted">Dárek pro budoucího tátu od partnerky, mámy nebo tchyně. Přijde jako PDF s dárkovým listem v den, který si vybereš. Platí 12 měsíců.</p>
   <div class="grid g3" style="margin-top:24px">
-   <div class="card pop"><h3>Výbava pro tátu M</h3><p class="gift-price">1 290 Kč</p><p class="muted">Tátovský styl, 3 měsíce Klubu PLENNY a kniha Táta od nuly.</p><button type="button" class="btn2" data-add="vybava-m">Do košíku</button></div>
+   <div class="card pop"><h3>Výbava pro tátu M</h3><p class="gift-price">1 290 Kč</p><p class="muted">Tátovský styl, 3 měsíce v Klubu PLENNY a e-book pro nastávající otce.</p><button type="button" class="btn2" data-add="vybava-m">Do košíku</button></div>
    <div class="card pop"><h3>Výbava pro tátu L</h3><p class="gift-price">1 990 Kč</p><p class="muted">Jako M a navíc online setkání Fotříci s porodní asistentkou a dalšími tatínky.</p><button type="button" class="btn2" data-add="vybava-l">Do košíku</button></div>
    <div class="card pop"><span class="tag g">Hlavní dárek</span><h3>Výbava pro tátu XL</h3><p class="gift-price">6 490 Kč</p><p class="muted">3 měsíce Klubu, kniha a místo na Předporodním workshopu za členskou cenu hned.</p><button type="button" class="btn" data-add="vybava-xl">Do košíku</button></div>
   </div>
@@ -1390,7 +1464,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
   </div></div>
   <div class="shop-sec" data-sec="klub"><div class="shop-sec-h t-klub"><h2>Klub PLENNY</h2><p class="muted">Členství s manuálem na každý týden. Měsíčně, nebo první 3 měsíce se slevou.</p></div>
   <div class="shop-grid">
-   <article class="card pop prod t-klub" data-cat="klub"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span class="tag">Členství</span><h3>Klub PLENNY měsíčně</h3><p class="muted">Manuál TEP a po porodu Manuál ŠPUNT, taháky a celý Rozbor tátovského stylu. Platba se opakuje každý měsíc, zrušíš kdykoli jedním klikem.</p><div class="prod-price"><b>390 Kč</b><small>měsíčně · do 14 dnů peníze zpět</small></div><button type="button" class="btn s-notmember" data-add="klub-m">Do košíku</button><span class="have s-member">Už jsi členem ✓</span></article>
+   <article class="card pop prod t-klub" data-cat="klub"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span class="tag">Členství</span><h3>Klub PLENNY měsíčně</h3><p class="muted">Manuál TEP a po porodu Manuál ŠPUNT, taháky a Rozbor tátovského stylu. Platba se opakuje každý měsíc, zrušíš kdykoli jedním klikem.</p><div class="prod-price"><b>390 Kč</b><small>měsíčně · do 14 dnů peníze zpět</small></div><button type="button" class="btn s-notmember" data-add="klub-m">Do košíku</button><span class="have s-member">Už jsi členem ✓</span></article>
    <article class="card pop prod t-klub" data-cat="klub"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span class="tag g">−20 %</span><h3>Klub PLENNY na 3 měsíce</h3><p class="muted">První 3 měsíce zaplatíš najednou se slevou 20 %. Potom pokračuje za běžných 390 Kč měsíčně a zrušíš kdykoli.</p><div class="prod-price"><b>936 Kč</b><small>místo 1 170 Kč · pak 390 Kč měsíčně</small></div><button type="button" class="btn2 s-notmember" data-add="klub-3m">Do košíku</button><span class="have s-member">Už jsi členem ✓</span></article>
   </div></div>
   <div class="shop-sec" data-sec="book"><div class="shop-sec-h t-book"><h2>Knihy</h2><p class="muted">Táta od nuly jako e-book ke stažení. Napořád tvoje.</p></div>
@@ -1400,7 +1474,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
   </div></div>
   <div class="shop-sec" data-sec="gift"><div class="shop-sec-h t-gift"><h2>Dárky</h2><p class="muted">Výbava pro tátu od partnerky, mámy nebo tchyně.</p></div>
   <div class="shop-grid">
-   <article class="card pop prod t-gift" data-cat="gift"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg><span class="tag">Dárek</span><h3>Výbava pro tátu M</h3><p class="muted">Tátovský styl, 3 měsíce Klubu PLENNY a kniha Táta od nuly. Dárkový list přijde v den, který si vybereš.</p><div class="prod-price"><b>1 290 Kč</b><small>Pro budoucího tátu</small></div><button type="button" class="btn2" data-add="vybava-m">Do košíku</button></article>
+   <article class="card pop prod t-gift" data-cat="gift"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg><span class="tag">Dárek</span><h3>Výbava pro tátu M</h3><p class="muted">Tátovský styl, 3 měsíce v Klubu PLENNY a e-book pro nastávající otce. Dárkový list přijde v den, který si vybereš.</p><div class="prod-price"><b>1 290 Kč</b><small>Pro budoucího tátu</small></div><button type="button" class="btn2" data-add="vybava-m">Do košíku</button></article>
    <article class="card pop prod t-gift" data-cat="gift"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg><span class="tag">Dárek</span><h3>Výbava pro tátu L</h3><p class="muted">Jako M a navíc online setkání Fotříci s porodní asistentkou a dalšími tatínky.</p><div class="prod-price"><b>1 990 Kč</b><small>Pro budoucího tátu</small></div><button type="button" class="btn2" data-add="vybava-l">Do košíku</button></article>
    <article class="card pop prod t-gift" data-cat="gift"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg><span class="tag">Hlavní dárek</span><h3>Výbava pro tátu XL</h3><p class="muted">3 měsíce Klubu, kniha a místo na Předporodním workshopu za členskou cenu hned.</p><div class="prod-price"><b>6 490 Kč</b><small>Pro budoucího tátu</small></div><button type="button" class="btn" data-add="vybava-xl">Do košíku</button></article>
    <article class="card pop prod t-gift" data-cat="gift"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span class="tag">Dárek</span><h3>Poukaz na Předporodní workshop</h3><p class="muted">Jeden den jen pro chlapy, naživo. Platí 12 měsíců, převoditelný. Workshop zatím připravujeme.</p><div class="prod-price"><b>7 990 Kč</b><small>Pro budoucího tátu</small></div><button type="button" class="btn2" data-add="poukaz-ws">Do košíku</button></article>
@@ -1598,7 +1672,7 @@ body:not([data-state="member"]) .taste-all li{filter:blur(4px);user-select:none}
  <div class="wrap">
   <p class="ftr-claim">Táta. Parťák. Člověk.<br><span>A v tom všem nejsi sám.</span></p>
   <div class="ftr-grid">
-   <div class="ftr-brand"><a href="#uvod" class="mark" style="color:#fff;text-decoration:none"><span class="wm">Plenny</span></a><p class="ftr-claim2">O těhotenství v pánském stylu</p><p>Web pro chlapy, kteří čekají dítě, právě se jim narodilo – nebo to celé zpracovávají. Prakticky, s fakty a s respektem k ženám.</p><p class="ftr-small">Obsah je informativní a nenahrazuje lékaře, porodní asistentku ani psychologa.</p></div>
+   <div class="ftr-brand"><a href="#uvod" class="mark" style="color:#fff;text-decoration:none"><span class="wm">Plenny</span></a><p class="ftr-claim2">O těhotenství v pánském stylu</p><p>Web pro chlapy, kteří čekají dítě, právě se jim narodilo – nebo to celé zpracovávají. V pánském stylu, prakticky, s fakty a s respektem k ženám.</p><p class="ftr-small">Obsah je informativní a nenahrazuje lékaře, porodní asistentku ani psychologa.</p></div>
    <div><h4>Průvodce a blog</h4><ul><li><a href="#pruvodce">Praktické návody</a></li><li><a href="#kapitola">10 zvyků</a></li><li><a href="#kapitola">Spánkový deficit</a></li><li><a href="#kapitola">Stres a vztek</a></li><li><a href="#pruvodce" data-phase="po-porodu">Pomoc sobě i okolí</a></li><li><a href="#pruvodce">Blog</a></li></ul></div>
    <div><h4>Komunita</h4><ul><li><a href="#cage">Honest Cage – anonymní sdílení</a></li><li><a href="#myty">Mýty</a></li><li><a href="#dotaznik">Tátovský styl</a></li><li><a href="#kalkulacka">PLENNY Kalkulačka</a></li><li><a href="#klub">Klub PLENNY ★</a></li><li><a href="#obchod">E-shop</a></li><li><a href="#obchod" data-shopf="pa">Porodní asistence</a></li><li><a href="#workshop">Předporodní workshop (již brzy)</a></li><li><a href="#obchod" data-shopf="gift">Dárek pro tátu</a></li></ul></div>
    <div><h4>Účet a info</h4><ul><li><a href="#zona">Můj profil</a></li><li><a href="#klub">Časté otázky</a></li><li><a href="#onas">O nás</a></li><li><a href="mailto:ahoj@plenny.cz">[ahoj@plenny.cz]</a></li></ul></div>
@@ -1817,7 +1891,7 @@ saveB.addEventListener('click',function(){
  nodes.forEach(function(el,i){var v=clean(el);var base=edits[i]!=null?edits[i]:orig[i];if(v!==base){n++;}if(v!==orig[i])ne[i]=v;else delete ne[i];});
  if(!n){setEdit(false);toast('Žádné změny');return;}
  var css=document.getElementById('css').textContent,js=document.getElementById('js').textContent;
- var html='<!DOCTYPE html>\n<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PLENNY web prototyp</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Archivo+Black&family=Inter+Tight:wght@400;500;600;700&display=swap"><style id="css">'+css+'</style></head><body data-state="host">\n<div id="app"></div>\n<template id="tpl">'+tpl.innerHTML+'</template>\n'+PROTO+'\n<script type="application/json" id="edits">'+esc(JSON.stringify(ne))+'<\/script>\n<script id="js">'+js+'<\/script>\n</body></html>';
+ var html='<!DOCTYPE html>\n<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PLENNY web prototyp</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Ccircle cx=\'32\' cy=\'32\' r=\'32\' fill=\'%23000814\'/%3E%3Cpath transform=\'translate%2832 32.5%29 scale%280.6%29 translate%28-119 -193%29\' fill=\'none\' stroke=\'%23FFC300\' stroke-width=\'14\' stroke-linecap=\'round\' stroke-linejoin=\'round\' d=\'M141.351 211C124.351 224 99.351 214 95.351 196C90.351 175 107.351 161 123.351 166C139.351 171 143.351 189 133.351 198C125.351 205 113.351 199 115.351 190\'/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAFI0lEQVRYhbWXa2xUVRDHf+fefe+2hdoNfQGlzVYLyKNQAooxIFEUDUrUkIgaQ4gBomKMkcQIKl94JIKi8RE/GESRCDZiSiAGMRAsiIZCBUVLKdDSF1Dafd193eOHXbfd3bts0+A/2Q/nzpyZ/5kzZ2ZWMGwU5mNXFiGZD0wFKoBRCeFNoA1oQvATQRrgmnc4VkVODWtRNUK+AWIp4Bgm2wCwCyk2Eer9Z4QEyu1YtQ0IXgFMw3ScjgiSbYRc66BNGz4Bq9uD4DuQk0foON3NcRS5hMC1ztwEHO7p6PIg4L49zpNoR1cWEe45k52A1e1ByGO5nNssknK3TlG+pK1LoatPGT4JVdTh7+0yIFBhw+47jmSq0U4hYPGcMCse0XioLow6xOf1AcHeo1be22vn/BU1F4nf0Wz3QXsQYFDbatoIPGG0ozBPsvtNL+ueDeApj6GkXZzDCjOqo6x6TMNhkxxusiBlVgKlmKIxooGfByNgLapGcNYo2+/Il5zYfpOq0liukyWx/4SFxevziWbf4kMVHvy9XfEImO2bQcxI11IUqF8/QN2dUUMr4QioBhH3lMcwq5JDpyzZCFgAJ9FAg4DCfGxKp1GRWfZAiC/Xpha0rj6FtZ87qT9mYcAvqCqNsXyhxmtPBrGYB/V0HWqWj+bv9qw54UejRMXuXAIsNdL49FUf5W49ub56XaFu9SiONpsJReK31+dVOHTKwpEzZp6ZH0pGRAjQdcGB324RBbM4rSRqewYqS2LMrkkN/csfOum4ZvzkjjSb2VZvT/m2oDaczXkcUs5XEo0lA56y1Azq8wm+b7QCMLM6yp71Xr543cvYIRHa90vqaatKdZRblggxxQRMMBJVlugp65YOlWgMXHbJwY39FObF39ld42LMfineFEXa89T1+C87ZKUC5BuJImmJb0480PFj9KRzgKmVg5Fa9kAoZc+lnpwVsiBrl7vcm5q9FWNiCAGqklphrGbJ1pV+8uyS5Q+nNrx9jVkTMAkTMAAUpQtaO1PZj3JJ7pkY4fifZjpvKJQUxmMrBKxZEswwHIoIPvnBlst/vwJcNJK0dKi0dadGYetKP6oKG3bmnkte3ObK2J8J0apictQBGVUQwG6BBbWR5LqsSGfi+Bjv7HAQiQnmTo5kZHlAE2z51kG/X1DglLlINAjsRUuR7DKSOm2Skx/dpGZc6pM8f0Xl3Z0O/rqs8tT9IaZMiMv/uKTisEiefzBEniOeK6s+cPFxtqsQ4mkBbhc22QU4jXTunhDlxPZ+7NbM9hYMCZouqPg1weg8ybSqaEqbBjh21szcNQVGpv1ooliBXh/wjTFFaL5o4vG38+nzZQ5PdqtkzsQoC2ojzPBkOgc4fSHrFXwNvQmr8UnoLGDOpu0pi7H7LS/Tq4w7oxF2/Ghl9XYXvmAG+TCoNWjdrXF6scANVEcegnuzGbvhVfiswUZTi4mK4hhlRXpG5SNxLQdOWlix1cX79XbCUaO5V2xB69lDxkhm8x8GOXs4pxvtksyZFGHSuBiKAt6g4NwllcZzpmSnNIZoRCuYBy0hMoZSp7uYmPwVGDscEiPAVYScRfB6x38fUtPG39uFrjwKtP8Pzq+gqwuHOs8kABDuOYPJVAscuX2+RSOqmEW4uzldYvxGwr4A0dJdmDQdmJmY4UaCMIjNaAUvEGnvN6SW04TTXYwu1yF5LluxMoAf+ArUTWjdrbdSzE0gCbcLO4uQch4wLTHIDP17fhE4hRCHCbI/UeBy4l8qz7ef0cm14QAAAABJRU5ErkJggg=="><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><meta name="theme-color" content="#000814"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Archivo+Black&family=Inter+Tight:wght@400;500;600;700&display=swap"><style id="css">'+css+'</style></head><body data-state="host">\n<div id="app"></div>\n<template id="tpl">'+tpl.innerHTML+'</template>\n'+PROTO+'\n<script type="application/json" id="edits">'+esc(JSON.stringify(ne))+'<\/script>\n<script id="js">'+js+'<\/script>\n</body></html>';
  saveB.disabled=true;saveB.textContent='Ukládám…';
  art.publish(html).then(function(){toast('Uloženo');}).catch(function(err){saveB.disabled=false;saveB.textContent='Uložit změny';var c=err&&err.code;toast(c==='conflict'?'Někdo uložil dřív – načítám jeho verzi':(c==='not_granted'||c==='not_writer')?'Nemáš právo ukládat – pošli připomínku':'Uložení se nepovedlo');});
 });
@@ -2108,6 +2182,43 @@ var st=document.getElementById('st');if(st)st.addEventListener('change',function
 var mo=new MutationObserver(function(){var w=myWeek();if(zm&&zm.T!==w)sync();});
 function watch(){var e=app.querySelector('.wk');if(e)mo.observe(e,{childList:true,characterData:true,subtree:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){init();watch();});else setTimeout(function(){init();watch();},0);
+})();
+</script>
+
+<script>
+;(function(){
+var app=document.getElementById('app')||document;
+function pg(){return app.querySelector('[data-page="cage"]');}
+function busy(){return document.body.classList.contains('editing')||document.body.classList.contains('annot');}
+function init(){var P=pg();if(!P||P._cg)return;P._cg=1;
+ var wall=P.querySelector('#wall'),slips=[].slice.call(wall.querySelectorAll('.slip'));
+ // počty ve filtrech
+ P.querySelectorAll('.wf').forEach(function(b){var f=b.getAttribute('data-f'),n=f==='vse'?slips.length:slips.filter(function(x){return x.getAttribute('data-f')===f;}).length;b.querySelector('i').textContent=n;});
+ // zpověď ze zdi
+ var fi=0,fq=P.querySelector('#feat-q'),fm=P.querySelector('#feat-m');
+ function feat(){var s=slips[fi%slips.length];fq.style.opacity=0;setTimeout(function(){fq.textContent=s.querySelector('blockquote').textContent;fm.textContent=s.querySelector('.slip-meta').textContent;fq.style.opacity=1;},180);}
+ feat();P.querySelector('#feat-next').onclick=function(){fi=(fi+1)%slips.length;feat();};
+ // číst dál
+ slips.forEach(function(s){var q=s.querySelector('blockquote');requestAnimationFrame(function(){if(q.scrollHeight>q.clientHeight+4){var b=document.createElement('button');b.type='button';b.className='more-l';b.textContent='Číst dál';b.onclick=function(){var o=q.classList.toggle('open');b.textContent=o?'Méně':'Číst dál';};q.after(b);}});});
+ // reakce: animace + výzva
+ P.querySelectorAll('.react button').forEach(function(b){b.addEventListener('click',function(){if(busy())return;var n=b.querySelector('b');n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');var nu=b.closest('.slip').querySelector('.nudge');if(nu&&b.getAttribute('aria-pressed')==='true')nu.hidden=false;});});
+ // načíst další (mobil)
+ var more=P.querySelector('#wall-more'),LIM=6;
+ function lim(){var mob=matchMedia('(max-width:700px)').matches,vis=slips.filter(function(x){return !x.hidden||x._lim;});var c=0;slips.forEach(function(x){if(x._f)return;c++;var hide=mob&&c>LIM;x._lim=hide;x.style.display=hide?'none':'';});more.hidden=!(mob&&c>LIM);}
+ P.querySelectorAll('.wf').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){slips.forEach(function(x){x._f=x.hidden;});lim();},0);});});
+ more.onclick=function(){LIM+=6;lim();};lim();window.addEventListener('resize',lim);
+ // skoky
+ P.addEventListener('click',function(e){var w=e.target.closest('[data-cage-write]'),r=e.target.closest('[data-cage-read]');if(w){e.preventDefault();P.querySelector('#cage-hero').scrollIntoView({behavior:'smooth',block:'start'});}if(r){e.preventDefault();P.querySelector('#cage-wall').scrollIntoView({behavior:'smooth',block:'start'});}});
+ // kroky psaní
+ var steps=[].slice.call(P.querySelectorAll('.cw-step')),dots=[].slice.call(P.querySelectorAll('.cw-steps li')),ta=P.querySelector('#confess');
+ function go(n){steps.forEach(function(x){x.hidden=+x.dataset.step!==n;});dots.forEach(function(d,i){d.classList.toggle('on',i===n-1);d.classList.toggle('done',i<n-1);});if(n===2)setTimeout(function(){ta.focus();var l=ta.value.length;ta.setSelectionRange(l,l);},50);}
+ P.querySelectorAll('.starter').forEach(function(b){b.onclick=function(){if(!b.classList.contains('own')&&!ta.value.trim())ta.value=b.textContent.replace('…',' ');ta.dispatchEvent(new Event('input'));go(2);};});
+ P.querySelector('#cw-next').onclick=function(){if(ta.value.trim().length<10){ta.focus();ta.classList.add('err');setTimeout(function(){ta.classList.remove('err');},800);return;}go(3);};
+ P.querySelectorAll('.cw-back').forEach(function(b){b.onclick=function(){var cur=steps.filter(function(x){return !x.hidden;})[0];go(Math.max(1,+cur.dataset.step-1));};});
+ P.querySelector('#cage-send').addEventListener('click',function(){setTimeout(function(){if(!P.querySelector('#cthanks').hidden){steps.forEach(function(x){x.hidden=true;});dots.forEach(function(d){d.classList.remove('on');d.classList.add('done');});}},0);});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0);});else setTimeout(init,0);
+window.addEventListener('hashchange',function(){setTimeout(init,50);});
 })();
 </script>
 </body></html>
